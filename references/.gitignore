@@ -1,0 +1,5 @@
+/upstream/artifacts/
+/docs/rust/1.100.1/
+/docs/rust/ipnet-2.12.3/
+/scripts/__pycache__/
+/.hydrate-*/

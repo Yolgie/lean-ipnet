@@ -1,0 +1,47 @@
+{
+  "registry": {
+    "version": "2.12.3",
+    "sha256": "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433",
+    "published_utc": "2026-11-29T02:42:36.771302Z",
+    "license": "MIT OR Apache-2.0",
+    "bytes": 37978,
+    "yanked": false,
+    "api": "https://crates.io/api/v1/crates/ipnet/2.12.3",
+    "sparse_index": "https://index.crates.io/ip/ne/ipnet",
+    "sparse_index_published_utc": "2026-11-29T02:42:36Z"
+  },
+  "git_commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3",
+  "git_path_in_vcs": "",
+  "git_release_tag": null,
+  "git_release_api_checks": [
+    "https://api.github.com/repos/krisprice/ipnet/releases/tags/2.12.3",
+    "https://api.github.com/repos/krisprice/ipnet/releases/tags/v2.12.3"
+  ],
+  "git_release_api_http_status": 404,
+  "package_comparison": {
+    "package_only": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock",
+      "Cargo.toml.orig"
+    ],
+    "repository_only": [],
+    "different_at_same_path": [
+      "Cargo.toml"
+    ],
+    "original_manifest_matches_git": true
+  },
+  "docs_rs": {
+    "build_url": "https://docs.rs/crate/ipnet/2.12.3/builds/5547120",
+    "host": "x86_64-unknown-linux-gnu",
+    "rustc": "1.102.0-nightly (6181cc4f0 2026-11-28)",
+    "features": [
+      "std",
+      "alloc"
+    ],
+    "api_url": "https://docs.rs/ipnet/2.12.3/ipnet/",
+    "source_url": "https://docs.rs/crate/ipnet/2.12.3/source/",
+    "features_url": "https://docs.rs/crate/ipnet/2.12.3/features",
+    "download_url": "https://docs.rs/crate/ipnet/2.12.3/download",
+    "download_sha256": "30833210e2fffd16a5a3a6a1e8720ca34dd59601aefc776e31aa703685d42ddf"
+  }
+}

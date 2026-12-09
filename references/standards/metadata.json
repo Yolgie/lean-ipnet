@@ -1,0 +1,542 @@
+{
+  "metadata_source": "https://www.rfc-editor.org/rfc-index.xml",
+  "retrieved": "2026-12-09",
+  "entries": [
+    {
+      "id": "rfc-4632",
+      "title": "Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
+      "publication": "August 2006",
+      "publication_status": "BEST CURRENT PRACTICE",
+      "current_status": "BEST CURRENT PRACTICE",
+      "stream": "IETF",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [
+        "RFC1519"
+      ],
+      "obsoleted_by": [],
+      "also": [
+        "BCP122"
+      ],
+      "sections": "3.1, 4.1, 5.1, 5.4, 6.1",
+      "rationale": "Core CIDR representation, aligned blocks, and routing aggregation context.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc4632"
+    },
+    {
+      "id": "rfc-3021",
+      "title": "Using 31-Bit Prefixes on IPv4 Point-to-Point Links",
+      "publication": "December 2000",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "Legacy",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2.1, 2.2, 3",
+      "rationale": "Point-to-point /31 host usability and directed-broadcast exceptions.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc3021"
+    },
+    {
+      "id": "rfc-791",
+      "title": "Internet Protocol",
+      "publication": "September 1981",
+      "publication_status": "INTERNET STANDARD",
+      "current_status": "INTERNET STANDARD",
+      "stream": "Legacy",
+      "updates": [],
+      "updated_by": [
+        "RFC1349",
+        "RFC2474",
+        "RFC6864"
+      ],
+      "obsoletes": [
+        "RFC760"
+      ],
+      "obsoleted_by": [],
+      "also": [
+        "STD5"
+      ],
+      "sections": "3.1, 3.2, Appendix B",
+      "rationale": "Historical 32-bit addresses and octet order. Current evidence has no redistribution notice; local excerpts excluded.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc791"
+    },
+    {
+      "id": "rfc-1812",
+      "title": "Requirements for IP Version 4 Routers",
+      "publication": "June 1995",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [],
+      "updated_by": [
+        "RFC2644",
+        "RFC6633"
+      ],
+      "obsoletes": [
+        "RFC1009",
+        "RFC1716"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2.2.5.2, 4.2.2.11, 4.2.3.4, 5.2.4.3, 5.3.5",
+      "rationale": "Prefix and mask discussion, directed broadcast and longest-prefix routing context.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc1812"
+    },
+    {
+      "id": "rfc-950",
+      "title": "Internet Standard Subnetting Procedure",
+      "publication": "August 1985",
+      "publication_status": "INTERNET STANDARD",
+      "current_status": "INTERNET STANDARD",
+      "stream": "Legacy",
+      "updates": [
+        "RFC792"
+      ],
+      "updated_by": [
+        "RFC6918"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [
+        "STD5"
+      ],
+      "sections": "2.1, 2.2, Appendix",
+      "rationale": "Classful historical mask choices and reserved subnet-field conventions.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc950"
+    },
+    {
+      "id": "rfc-1878",
+      "title": "Variable Length Subnet Table For IPv4",
+      "publication": "December 1995",
+      "publication_status": "INFORMATIONAL",
+      "current_status": "HISTORIC",
+      "stream": "Legacy",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [
+        "RFC1860"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "Introduction; tables 1-1, 1-2, 2-1, and 2-2",
+      "rationale": "Historic mask/address tables with errata. Cross-check only.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc1878"
+    },
+    {
+      "id": "rfc-4291",
+      "title": "IP Version 6 Addressing Architecture",
+      "publication": "February 2006",
+      "publication_status": "DRAFT STANDARD",
+      "current_status": "DRAFT STANDARD",
+      "stream": "IETF",
+      "updates": [],
+      "updated_by": [
+        "RFC5952",
+        "RFC6052",
+        "RFC7136",
+        "RFC7346",
+        "RFC7371",
+        "RFC8064"
+      ],
+      "obsoletes": [
+        "RFC3513"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2.1–2.5",
+      "rationale": "Deferred IPv6 addressing and prefix representation.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc4291"
+    },
+    {
+      "id": "rfc-5952",
+      "title": "A Recommendation for IPv6 Address Text Representation",
+      "publication": "August 2010",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC4291"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2, 4, 5, 6",
+      "rationale": "Deferred IPv6 canonical text and embedded IPv4 forms.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc5952"
+    },
+    {
+      "id": "rfc-4007",
+      "title": "IPv6 Scoped Address Architecture",
+      "publication": "March 2005",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [],
+      "updated_by": [
+        "RFC7346",
+        "RFC9844"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "6, 11",
+      "rationale": "Deferred zone context, beyond bare ipnet address values. Excluded from local snapshots.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc4007"
+    },
+    {
+      "id": "rfc-1122",
+      "title": "Requirements for Internet Hosts - Communication Layers",
+      "publication": "October 1989",
+      "publication_status": "INTERNET STANDARD",
+      "current_status": "INTERNET STANDARD",
+      "stream": "Legacy",
+      "updates": [
+        "RFC793"
+      ],
+      "updated_by": [
+        "RFC1349",
+        "RFC4379",
+        "RFC5884",
+        "RFC6093",
+        "RFC6298",
+        "RFC6633",
+        "RFC6864",
+        "RFC8029",
+        "RFC9293"
+      ],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [
+        "STD3"
+      ],
+      "sections": "3.2.1.3, 3.3.6",
+      "rationale": "Host address and broadcast requirements for context alongside RFC 3021.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc1122"
+    },
+    {
+      "id": "rfc-2644",
+      "title": "Changing the Default for Directed Broadcasts in Routers",
+      "publication": "August 1999",
+      "publication_status": "BEST CURRENT PRACTICE",
+      "current_status": "BEST CURRENT PRACTICE",
+      "stream": "Legacy",
+      "updates": [
+        "RFC1812"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [
+        "BCP34"
+      ],
+      "sections": "2",
+      "rationale": "Updates RFC 1812 directed-broadcast forwarding defaults. Relevant to separating addresses from forwarding policy.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc2644"
+    },
+    {
+      "id": "rfc-1519",
+      "title": "Classless Inter-Domain Routing (CIDR): an Address Assignment and Aggregation Strategy",
+      "publication": "September 1993",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "Legacy",
+      "updates": [],
+      "updated_by": [],
+      "obsoletes": [
+        "RFC1338"
+      ],
+      "obsoleted_by": [
+        "RFC4632"
+      ],
+      "also": [],
+      "sections": "3",
+      "rationale": "Historical CIDR replaced by RFC 4632. No additional primary semantics needed.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc1519"
+    },
+    {
+      "id": "rfc-6633",
+      "title": "Deprecation of ICMP Source Quench Messages",
+      "publication": "May 2012",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC792",
+        "RFC1122",
+        "RFC1812"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3, 4",
+      "rationale": "RFC 1812 update for ICMP Source Quench; outside pure network operations.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc6633"
+    },
+    {
+      "id": "rfc-6918",
+      "title": "Formally Deprecating Some ICMPv4 Message Types",
+      "publication": "April 2013",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC792",
+        "RFC950"
+      ],
+      "updated_by": [],
+      "obsoletes": [
+        "RFC1788"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2, 3",
+      "rationale": "RFC 950 update concerning ICMP address-mask messages; outside pure network operations.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc6918"
+    },
+    {
+      "id": "rfc-6864",
+      "title": "Updated Specification of the IPv4 ID Field",
+      "publication": "February 2013",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC791",
+        "RFC1122",
+        "RFC2003"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "4, 5",
+      "rationale": "RFC 791 update on packet identification and fragmentation; outside pure network operations.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc6864"
+    },
+    {
+      "id": "rfc-1349",
+      "title": "Type of Service in the Internet Protocol Suite",
+      "publication": "July 1992",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC791",
+        "RFC1060",
+        "RFC1122",
+        "RFC1123",
+        "RFC1195",
+        "RFC1247",
+        "RFC1248"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [
+        "RFC2474"
+      ],
+      "also": [],
+      "sections": "3",
+      "rationale": "RFC 791 update concerning the IP Type of Service field, superseded by RFC 2474; excluded as packet-header policy.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc1349"
+    },
+    {
+      "id": "rfc-2474",
+      "title": "Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers",
+      "publication": "December 1998",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC791"
+      ],
+      "updated_by": [
+        "RFC3168",
+        "RFC3260",
+        "RFC8436"
+      ],
+      "obsoletes": [
+        "RFC1349",
+        "RFC1455"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3",
+      "rationale": "RFC 791 update covering the DS field; excluded as traffic classification policy.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc2474"
+    },
+    {
+      "id": "rfc-7346",
+      "title": "IPv6 Multicast Address Scopes",
+      "publication": "August 2014",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC4007",
+        "RFC4291"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2",
+      "rationale": "RFC 4007 and RFC 4291 update for IPv6 multicast scopes; deferred zone/multicast policy.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc7346"
+    },
+    {
+      "id": "rfc-9844",
+      "title": "Entering IPv6 Zone Identifiers in User Interfaces",
+      "publication": "August 2025",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC4007",
+        "RFC7622",
+        "RFC8089"
+      ],
+      "updated_by": [],
+      "obsoletes": [
+        "RFC6874"
+      ],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3, 4",
+      "rationale": "RFC 4007 update for UI zone identifiers; deferred and unnecessary for bare addresses.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc9844"
+    },
+    {
+      "id": "rfc-6052",
+      "title": "IPv6 Addressing of IPv4/IPv6 Translators",
+      "publication": "October 2010",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC4291"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "2",
+      "rationale": "RFC 4291 update on translator address embedding; not required for initial IPv4 or current deferred text references.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc6052"
+    },
+    {
+      "id": "rfc-7136",
+      "title": "Significance of IPv6 Interface Identifiers",
+      "publication": "February 2014",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC4291"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3",
+      "rationale": "RFC 4291 update describing interface ID bits; outside network arithmetic.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc7136"
+    },
+    {
+      "id": "rfc-7371",
+      "title": "Updates to the IPv6 Multicast Addressing Architecture",
+      "publication": "September 2014",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC3306",
+        "RFC3956",
+        "RFC4291"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3",
+      "rationale": "RFC 4291 update for multicast-format flags; outside deferred basic network values.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc7371"
+    },
+    {
+      "id": "rfc-8064",
+      "title": "Recommendation on Stable IPv6 Interface Identifiers",
+      "publication": "February 2017",
+      "publication_status": "PROPOSED STANDARD",
+      "current_status": "PROPOSED STANDARD",
+      "stream": "IETF",
+      "updates": [
+        "RFC2464",
+        "RFC2467",
+        "RFC2470",
+        "RFC2491",
+        "RFC2492",
+        "RFC2497",
+        "RFC2590",
+        "RFC3146",
+        "RFC3572",
+        "RFC4291",
+        "RFC4338",
+        "RFC4391",
+        "RFC5072",
+        "RFC5121"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "3",
+      "rationale": "RFC 4291 update on generation of stable interface identifiers; host configuration outside corpus scope.",
+      "local": false,
+      "official_info": "https://www.rfc-editor.org/info/rfc8064"
+    },
+    {
+      "id": "rfc-5737",
+      "title": "IPv4 Address Blocks Reserved for Documentation",
+      "publication": "January 2010",
+      "publication_status": "INFORMATIONAL",
+      "current_status": "INFORMATIONAL",
+      "stream": "IETF",
+      "updates": [
+        "RFC1166"
+      ],
+      "updated_by": [],
+      "obsoletes": [],
+      "obsoleted_by": [],
+      "also": [],
+      "sections": "1, 3, 4",
+      "rationale": "Documents the example address blocks used in the original corpus cross-checks.",
+      "local": true,
+      "official_info": "https://www.rfc-editor.org/info/rfc5737"
+    }
+  ]
+}

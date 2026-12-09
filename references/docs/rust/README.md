@@ -1,0 +1,30 @@
+# Rust reference and comparison tooling
+
+Stable Rust **1.100.1** (`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), distribution 2026-11-27, `x86_64-unknown-linux-gnu`. The official `rust-src` and `rust-docs` xz archive pins agree with the release distribution manifest. Hydration extracts only the hashed selections and retains the licenses and copyright notices. [Distribution manifest](https://static.rust-lang.org/dist/channel-rust-1.100.1.toml)
+
+| Read locally after hydration | Source ID and use |
+| --- | --- |
+| [ipnet 2.12.3 API](ipnet-2.12.3/ipnet/index.html), [Ipv4Net](ipnet-2.12.3/ipnet/struct.Ipv4Net.html), [Ipv4Subnets](ipnet-2.12.3/ipnet/struct.Ipv4Subnets.html), [PrefixLenError](ipnet-2.12.3/ipnet/struct.PrefixLenError.html), [AddrParseError](ipnet-2.12.3/ipnet/struct.AddrParseError.html) | `ipnet-rustdoc`. Browse signatures, examples, public traits and inherited/derived implementations. `Contains` is declared in the private module and exposed through generic bounds. Find its definition in the crate's `src/ipnet.rs` or the rustdoc source view. |
+| [IpAddr](1.100.1/html/std/net/enum.IpAddr.html), [Ipv4Addr](1.100.1/html/std/net/struct.Ipv4Addr.html), [Ipv6Addr](1.100.1/html/std/net/struct.Ipv6Addr.html), [`ip_addr.rs`](1.100.1/src/core/src/net/ip_addr.rs), [core address tests](1.100.1/src/coretests/tests/net/ip_addr.rs) | `rust-docs`, `rust-src`. See octets, numeric conversions, comparisons, mapped IPv6 behavior and address constructors. IPv4 numeric conversions use network-order significance; the first octet is the most significant. |
+| [`u32`](1.100.1/html/std/primitive.u32.html), [`u8`](1.100.1/html/std/primitive.u8.html), [`u128`](1.100.1/html/std/primitive.u128.html), [`usize`](1.100.1/html/std/primitive.usize.html), [`uint_macros.rs`](1.100.1/src/core/src/num/uint_macros.rs) | Checked shifts, bit counts, saturating addition and wrapping subtraction. These explain `/0`, inclusive ranges ending at the maximum address and architecture-dependent collection sizes. |
+| [`From`](1.100.1/html/std/convert/trait.From.html), [`Ord`](1.100.1/html/std/cmp/trait.Ord.html), [`Iterator`](1.100.1/html/std/iter/trait.Iterator.html), [`FusedIterator`](1.100.1/html/std/iter/trait.FusedIterator.html), [`BitAnd`](1.100.1/html/std/ops/trait.BitAnd.html), [`Vec`](1.100.1/html/alloc/vec/struct.Vec.html) | Conversion, ordering, arithmetic, iteration and aggregation context. See [`Result`](1.100.1/html/std/result/enum.Result.html) and [`Error`](1.100.1/html/std/error/trait.Error.html) for failure semantics. |
+| [Writing tests](1.100.1/html/book/ch11-01-writing-tests.html), [Cargo test](1.100.1/html/cargo/commands/cargo-test.html), [Doctests](1.100.1/html/rustdoc/write-documentation/documentation-tests.html), [Cargo features](1.100.1/html/cargo/reference/features.html) | `rust-docs`. Unit and integration test organization, test/feature selection and rustdoc examples. Use browser find or `rg` on the selected source. Cross-links outside the selection require the full official component. |
+
+## `ipnet` feature and generation record
+
+The published crate's `Cargo.toml` and `Cargo.toml.orig`, and the Git `Cargo.toml`, record the full feature graph. The generated default HTML uses `std` and `alloc`. The compiler checks also exercised alloc-only and core-only configurations. `aggregate` is available with `alloc`; `std` enables it by default. The `serde`, `heapless`, `schemars08` and `schemars1` code and tests were retained for future use. The legacy aliases `json`, `schemars` and `ser_as_str` are documented in the manifests. For `ser_as_str`, use the manifest edge and the feature-gated source as evidence: the alias enables `heapless` as a dependency and does not by itself enable the `serde` feature.
+
+From the expanded crate root, the default local generation command is:
+
+```sh
+"$rust_bin/rustdoc" --edition 2018 --crate-name ipnet --crate-type lib \
+  --cfg 'feature="std"' --cfg 'feature="alloc"' src/lib.rs --out-dir "$doc_out"
+```
+
+The hydration script checks the exact build of `rustc` and `rustdoc`. It uses no build scripts, Cargo dependency resolution or optional crates for this command. docs.rs build 5547120 used `1.102.0-nightly (6181cc4f0 2026-11-28)` with `--cfg docsrs`, unstable rustdoc flags, target-specific roots and the hosted static asset path. The default features and crate API inputs match. Toolchain-rendered standard trait entries, HTML presentation, asset layout and external link destinations can differ. The exact docs.rs zip and digest are recorded in the release evidence; the zip references hosted shared assets. [Build log](https://docs.rs/crate/ipnet/2.12.3/builds/5547120) · [Published feature list](https://docs.rs/crate/ipnet/2.12.3/features)
+
+## Later differential comparison
+
+Use the exact published crate and a fixed Rust version. The unpacked crate supplies the package's `Cargo.lock`; the Git tree does not contain that lockfile. An isolated future Cargo comparison can require `ipnet = "=2.12.3"` or use the verified crate extraction as a path dependency while keeping its resolver lockfile with the harness. Record features and target. Install and lock any optional dependencies separately before working offline. Run upstream-only Cargo tests with `cargo test --locked --offline` from the exact unpacked crate after its locked dependencies are present. Research validation used dependency-free `rustc` and `rustdoc` commands instead. [Validation commands](../../VALIDATION.md)
+
+For each operation record constructor inputs, address values as 32-bit integers or four octets, and output prefixes/emission order separately from address-space membership. Include extreme prefix/endpoint cases from the coverage matrix. A difference is evidence for review, with the input, versions, features and observations attached. Keep comparison crates outside production build inputs.

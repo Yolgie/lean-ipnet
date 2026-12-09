@@ -1,0 +1,9 @@
+{
+  "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+  "Mathlib/Data/BitVec.lean": "288316ccbadf915d26569396de8dbe8d9adb348d65df486610228cb4dcfac32f",
+  "Mathlib/Data/Finset/Basic.lean": "02dde12ae4a26fd7ea95440465144aa18a501ac161fcc443c2ef1f34c2434d36",
+  "Mathlib/Data/Nat/Bitwise.lean": "52ba2b1d78ed66d9af7f1f8efd96cd29b8e73b2dd188b0754d4d2e47f1ddfefc",
+  "Mathlib/Data/Set/Finite/Basic.lean": "c0a490fc9e5e764f91b4698fd9a35c96a09308302bc935b9feaaa4a11b1976af",
+  "Mathlib/Order/Interval/Finset/Nat.lean": "cb3fa8babeef416bda25476abbd783b4e7c6d92ed36f9490b82982fcb4768098",
+  "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+}
