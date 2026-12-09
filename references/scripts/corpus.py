@@ -22,6 +22,8 @@ PROJECT = ROOT.parent
 HYDRATED_KINDS = {"archive", "file", "fileset", "rustdoc"}
 KINDS = HYDRATED_KINDS | {"submodule", "snapshot"}
 CATEGORIES = {"standard", "upstream behavior", "tooling", "informative"}
+SOURCE_ERRORS = (OSError, KeyError, ValueError, subprocess.CalledProcessError)
+HYDRATION_ERRORS = (*SOURCE_ERRORS, tarfile.TarError, BadZipFile)
 
 
 def relative_path(value):
@@ -99,15 +101,19 @@ def load_manifest():
         hashes = inventory(source)
         if kind in {"archive", "fileset", "rustdoc"} and not hashes:
             raise ValueError(f"missing file inventory for {key}")
+        for name in source.get("archive_root_files", []):
+            if kind != "archive" or name not in hashes or len(relative_path(name).parts) != 1:
+                raise ValueError(f"invalid archive root file {name} for {key}")
         if kind == "fileset":
             fileset_base_url(source)
         for name in source.get("required_entries", []):
             relative_path(name)
+        if artifact := source.get("artifact"):
+            if artifact not in sources or sources[artifact]["kind"] != "file":
+                raise ValueError(f"artifact {artifact} must be listed as a file before {key}")
+            if source["required"] and not sources[artifact]["required"]:
+                raise ValueError(f"optional artifact {artifact} for required source {key}")
         sources[key] = source
-    for source in sources.values():
-        for key in source.get("inputs", []):
-            if key not in sources or (source["required"] and not sources[key]["required"]):
-                raise ValueError(f"unknown or optional input {key} for {source['id']}")
     return sources
 
 
@@ -209,7 +215,7 @@ def validate(sources):
     for key, source in sources.items():
         try:
             check_source(source)
-        except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
+        except SOURCE_ERRORS as error:
             if source["required"]:
                 required_failures += 1
                 print(f"MISSING/INVALID REQUIRED {key}: {error}", file=sys.stderr)
@@ -264,12 +270,14 @@ def download_files(base, output, hashes):
 
 def extract(source, artifact, output):
     prefix = source["archive_prefix"] + "/"
-    pending = dict(inventory(source))
+    pending = inventory(source)
+    root_files = set(source.get("archive_root_files", []))
+    component = prefix.split("/", 1)[0]
+    members = {prefix + name: name for name in pending.keys() - root_files}
+    members.update({f"{component}/{name}": name for name in root_files})
     with tarfile.open(artifact, "r|*") as archive:
         for member in archive:
-            if not member.name.startswith(prefix):
-                continue
-            name = member.name[len(prefix):]
+            name = members.get(member.name)
             if name not in pending:
                 continue
             if not member.isfile():
@@ -330,50 +338,62 @@ def init_submodules(sources):
         check_source(source)
 
 
-def hydrate(sources):
-    # Check committed inputs before writing ignored destinations.
+def hydrate_source(source, sources):
+    key = source["id"]
+    kind = source["kind"]
+    try:
+        check_source(source)
+    except (OSError, ValueError):
+        pass
+    else:
+        print(f"Already present: {key}", flush=True)
+        return
+
+    path = ROOT / source["path"]
+    ignore_path = str(path) + ("" if kind == "file" else "/")
+    ignored = subprocess.run(["git", "-C", PROJECT, "check-ignore", "-q", "--", ignore_path])
+    if ignored.returncode != 0 or git("ls-files", "--", str(path)):
+        raise ValueError(f"refusing to write outside ignored untracked outputs: {path}")
+    if path.exists() or path.is_symlink():
+        raise ValueError(f"existing invalid output {path}. Remove that output before retrying.")
+    print(f"Hydrating: {key}", flush=True)
+    url = source.get("download_url", source["canonical_url"])
+    with tempfile.TemporaryDirectory(prefix=".hydrate-", dir=ROOT) as temp:
+        work = Path(temp)
+        output = work / "output"
+        if kind == "rustdoc":
+            unpack_rustdoc(source, sources, output)
+        elif kind == "file":
+            download(url, output, source["sha256"])
+        elif kind == "fileset":
+            download_files(fileset_base_url(source), output, inventory(source))
+        else:
+            if "artifact" in source:
+                artifact = ROOT / sources[source["artifact"]]["path"]
+                check_file(artifact, source["sha256"])
+            else:
+                artifact = work / "download"
+                download(url, artifact, source["sha256"])
+            extract(source, artifact, output)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        output.rename(path)
+    check_source(source)
+
+
+def hydrate(sources, required_only=False):
     for source in sources.values():
         if source["required"] and source["kind"] == "snapshot":
             check_source(source)
     init_submodules(sources)
-    for key, source in sources.items():
-        kind = source["kind"]
-        if kind not in HYDRATED_KINDS:
+    for source in sorted(sources.values(), key=lambda entry: not entry["required"]):
+        if source["kind"] not in HYDRATED_KINDS or (required_only and not source["required"]):
             continue
         try:
-            check_source(source)
-            print(f"Already present: {key}", flush=True)
-            continue
-        except (OSError, ValueError):
-            pass
-        path = ROOT / source["path"]
-        ignore_path = str(path) + ("" if kind == "file" else "/")
-        ignored = subprocess.run(["git", "-C", str(PROJECT), "check-ignore", "-q", "--", ignore_path])
-        if ignored.returncode != 0 or git("ls-files", "--", str(path)):
-            raise ValueError(f"refusing to write outside ignored untracked outputs: {path}")
-        if path.exists() or path.is_symlink():
-            raise ValueError(f"existing invalid output {path}. Remove that output before retrying.")
-        print(f"Hydrating: {key}", flush=True)
-        with tempfile.TemporaryDirectory(prefix=".hydrate-", dir=ROOT) as temp:
-            work = Path(temp)
-            output = work / "output"
-            if kind == "rustdoc":
-                unpack_rustdoc(source, sources, output)
-            elif kind == "file":
-                download(source["download_url"], output, source["sha256"])
-            elif kind == "fileset":
-                download_files(fileset_base_url(source), output, inventory(source))
-            else:
-                if "artifact" in source:
-                    artifact = ROOT / sources[source["artifact"]]["path"]
-                    check_file(artifact, source["sha256"])
-                else:
-                    artifact = work / "download"
-                    download(source["download_url"], artifact, source["sha256"])
-                extract(source, artifact, output)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            output.rename(path)
-        check_source(source)
+            hydrate_source(source, sources)
+        except HYDRATION_ERRORS as error:
+            if source["required"]:
+                raise
+            print(f"Optional source {source['id']} could not hydrate: {error}", file=sys.stderr)
     return validate(sources)
 
 
@@ -381,14 +401,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate", help="check local sources without network calls")
-    commands.add_parser("hydrate", help="initialize pinned submodules and fetch all reference files")
+    commands.add_parser("hydrate", help="initialize pinned submodules and fetch reference files").add_argument(
+        "--required-only", action="store_true", help="skip optional downloads",
+    )
     args = parser.parse_args()
     try:
         sources = load_manifest()
         if args.command == "validate":
             return validate(sources)
-        return hydrate(sources)
-    except (OSError, KeyError, ValueError, subprocess.CalledProcessError, tarfile.TarError, BadZipFile) as error:
+        return hydrate(sources, args.required_only)
+    except HYDRATION_ERRORS as error:
         print(f"Corpus error: {error}", file=sys.stderr)
         return 1
 

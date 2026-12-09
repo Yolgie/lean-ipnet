@@ -1,4 +1,7 @@
 {
+  "COPYRIGHT": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af",
+  "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+  "LICENSE-MIT": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
   "alloc/vec/struct.Vec.html": "c658bd28bdeccb186e04a44a5048ab3e4d66c404c3de7774657e20830a83b5c4",
   "book/ch11-00-testing.html": "4d778d961e1d039fad4f80007e95dfbc2ea5890e3d6eb1beb01debd65ccf684a",
   "book/ch11-01-writing-tests.html": "3512116f32a89488b7f1020a41a2dd34c62754643b3e45c701373e5a2a7faf28",
@@ -19,6 +22,7 @@
   "core/net/struct.Ipv6Addr.html": "08c438f56c76488390a026c5afb4ef3b56d59e4ec6d1ed14b8b609297fbe9ac8",
   "core/primitive.u128.html": "973596613f23def0b9d9d2b9f09a7c3113d31a5faf3def8a4d82db90f60a8193",
   "core/primitive.u32.html": "58e720e74e1495efe03e596de2ada258455942d3691fd00814d75798553e682a",
+  "git-commit-hash": "f649e46ebc3d49247a289bd85daf699057716fa201fad962830e1c8645d0fb60",
   "rustdoc/command-line-arguments.html": "129a404a3004f9d74f630d670874d0c06679d8ef1c2ae9a60458575af45229e5",
   "rustdoc/write-documentation/documentation-tests.html": "3960dc1fedd33adfd1014bdbdba9f16747657faefd202962284bcb4d94766639",
   "src/core/cmp.rs.html": "275f5ea2a974bf5d9ce24b8cdbea9c0d85a1021fc71b918d1d2c27fd84b910b4",
@@ -104,5 +108,6 @@
   "std/primitive.usize.html": "51e712703bc4d52a896d8f1f20f9fd05d90f8e5861a15613e1faecbecd06d804",
   "std/result/enum.Result.html": "f72d817682c5572de9190391fdf3a6ff93ddead35c828bae7a0d6d70fbba7136",
   "std/str/trait.FromStr.html": "d64cb42e181a7e5bcd662fcd36734ce988e8b8ff413a848b9d9e32ff752ee462",
-  "std/vec/struct.Vec.html": "65b0e5a70f8c55f5c16b719fc69f7afa6cde4e354d2116311d176f6b5565495a"
+  "std/vec/struct.Vec.html": "65b0e5a70f8c55f5c16b719fc69f7afa6cde4e354d2116311d176f6b5565495a",
+  "version": "7bc155ceccde9cfaa6b73b73714519ef9146f6bc571694db27799bfc1d43b337"
 }

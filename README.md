@@ -84,7 +84,7 @@ The research phase precedes specification and implementation. In each new sandbo
 python3 references/scripts/corpus.py hydrate
 ```
 
-The command initializes the pinned submodules, fetches and verifies all references, and runs offline validation. [Reference corpus guide](references/README.md)
+The command initializes the pinned submodules, fetches and verifies the references, and reports any missing optional material. [Reference corpus guide](references/README.md)
 
 The source manifest records versions, commits or checksums, origin, licensing and local paths. Git submodules pin upstream repositories. The setup command retrieves the remaining references as verified local files. Reference code is evidence, not a production dependency or implementation template.
 

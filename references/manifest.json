@@ -81,9 +81,6 @@
       "commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3",
       "sha256": "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433",
       "artifact": "ipnet-crate",
-      "inputs": [
-        "ipnet-crate"
-      ],
       "inventory": "upstream/ipnet-2.12.3-files.json",
       "archive_prefix": "ipnet-2.12.3",
       "vcs_file": ".cargo_vcs_info.json"
@@ -102,8 +99,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "30833210e2fffd16a5a3a6a1e8720ca34dd59601aefc776e31aa703685d42ddf",
-      "commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3",
-      "download_url": "https://docs.rs/crate/ipnet/2.12.3/download"
+      "commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3"
     },
     {
       "id": "ipnet-rustdoc",
@@ -119,9 +115,6 @@
       "required": true,
       "offline_after_hydration": true,
       "commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3",
-      "inputs": [
-        "ipnet-docs-rs-export"
-      ],
       "required_entries": [
         "ipnet/index.html",
         "ipnet/struct.Ipv4Net.html",
@@ -166,8 +159,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "13694a39f586eb2054407780edccdf7c39332e57f067c8008bba4326bfc24fa9",
-      "name": "Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc4632.txt"
+      "name": "Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan"
     },
     {
       "id": "rfc-3021",
@@ -183,8 +175,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "e19bf6ce80f4d5c9f82c2b7c08802bf8a1b8f8f00fea348dffac1142646861e7",
-      "name": "Using 31-Bit Prefixes on IPv4 Point-to-Point Links",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc3021.txt"
+      "name": "Using 31-Bit Prefixes on IPv4 Point-to-Point Links"
     },
     {
       "id": "rfc-791",
@@ -200,8 +191,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
-      "name": "Internet Protocol",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+      "name": "Internet Protocol"
     },
     {
       "id": "rfc-1812",
@@ -217,8 +207,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "72c2c27fecd3eef085f978a8c0ee5f364877708bfc0251af1c8437b56ad2f56d",
-      "name": "Requirements for IP Version 4 Routers",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc1812.txt"
+      "name": "Requirements for IP Version 4 Routers"
     },
     {
       "id": "rfc-950",
@@ -234,8 +223,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "59294d6dbdfcb02589d00ba66386261f8c6e714d8b3f3d2e37b39424f5c9a795",
-      "name": "Internet Standard Subnetting Procedure",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc950.txt"
+      "name": "Internet Standard Subnetting Procedure"
     },
     {
       "id": "rfc-1878",
@@ -251,8 +239,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "2869b124b9258cc11a34527d330e5310519d0cc6182bf0e103b1a65b7856dc3c",
-      "name": "Variable Length Subnet Table For IPv4",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc1878.txt"
+      "name": "Variable Length Subnet Table For IPv4"
     },
     {
       "id": "rfc-4291",
@@ -268,8 +255,7 @@
       "required": false,
       "offline_after_hydration": true,
       "sha256": "4d58dff6b432d5d524bf3a3b7f0337a4177fa65f92ed72f2a92e97b471de48b2",
-      "name": "IP Version 6 Addressing Architecture",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc4291.txt"
+      "name": "IP Version 6 Addressing Architecture"
     },
     {
       "id": "rfc-5952",
@@ -285,8 +271,7 @@
       "required": false,
       "offline_after_hydration": true,
       "sha256": "c75e82c5f53bcec8148820fadf0d65935336ee2031fa6ce10504797ed4c1979d",
-      "name": "A Recommendation for IPv6 Address Text Representation",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc5952.txt"
+      "name": "A Recommendation for IPv6 Address Text Representation"
     },
     {
       "id": "rfc-4007",
@@ -302,7 +287,6 @@
       "required": false,
       "offline_after_hydration": true,
       "name": "IPv6 Scoped Address Architecture",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc4007.txt",
       "sha256": "d39c1d5327dd2c21f8eef9aa93d260353be5c6e3f6d2c157d1f4e3f784a259a3"
     },
     {
@@ -319,8 +303,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "9f526e6bebc868324fedb90aebbcf6e5b15c53fd373ca5d5ce1c2cdcd264e04f",
-      "name": "Requirements for Internet Hosts - Communication Layers",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc1122.txt"
+      "name": "Requirements for Internet Hosts - Communication Layers"
     },
     {
       "id": "rfc-2644",
@@ -336,8 +319,7 @@
       "required": true,
       "offline_after_hydration": true,
       "sha256": "aab4831f1d657eacbf81510d2e8c282db55549b72a1222ee8fc3871b390716cb",
-      "name": "Changing the Default for Directed Broadcasts in Routers",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc2644.txt"
+      "name": "Changing the Default for Directed Broadcasts in Routers"
     },
     {
       "id": "rfc-5737",
@@ -353,8 +335,7 @@
       "required": false,
       "offline_after_hydration": true,
       "sha256": "9d16217614a74a9b064eff900e5cd07a525793cf8227dca1267100e880f0c410",
-      "name": "IPv4 Address Blocks Reserved for Documentation",
-      "download_url": "https://www.rfc-editor.org/rfc/rfc5737.txt"
+      "name": "IPv4 Address Blocks Reserved for Documentation"
     },
     {
       "id": "rfc-editor-index",
@@ -394,8 +375,8 @@
       "version": "1.100.1",
       "path": "docs/rust/1.100.1/src",
       "retrieved": "2026-12-09",
-      "license": "MIT OR Apache-2.0 for Rust. Component copyright and MIT notices are in docs/rust/notices. The Apache-2.0 text and separate font notices are available in hydrated Rustdoc static.files.",
-      "reproduction": "Fetch official component recorded at https://static.rust-lang.org/dist/channel-rust-1.100.1.toml. Extract only inventoried members and verify individual SHA-256 checksums.",
+      "license": "MIT OR Apache-2.0 for Rust. Hydration retains the component copyright and license texts. Rustdoc static.files contains additional font notices.",
+      "reproduction": "Fetch the pinned official Rust component. Extract the inventoried reference files and original component notices and verify individual SHA-256 checksums.",
       "scope": "Rust core/std address and integer sources, relevant tests and traits.",
       "required": true,
       "offline_after_hydration": true,
@@ -403,7 +384,14 @@
       "sha256": "7fa2b6310c255785f6567c5745b38a7c75070703f777d0c8c53a867019b31128",
       "download_url": "https://static.rust-lang.org/dist/2026-11-27/rust-src-1.100.1.tar.xz",
       "archive_prefix": "rust-src-1.100.1/rust-src/lib/rustlib/src/rust/library",
-      "inventory": "docs/rust/rust-src-files.json"
+      "inventory": "docs/rust/rust-src-files.json",
+      "archive_root_files": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "git-commit-hash",
+        "version"
+      ]
     },
     {
       "id": "rust-docs",
@@ -413,8 +401,8 @@
       "version": "1.100.1",
       "path": "docs/rust/1.100.1/html",
       "retrieved": "2026-12-09",
-      "license": "MIT OR Apache-2.0 for Rust. Component copyright and MIT notices are in docs/rust/notices. The Apache-2.0 text and separate font notices are available in hydrated Rustdoc static.files.",
-      "reproduction": "Fetch official component recorded at https://static.rust-lang.org/dist/channel-rust-1.100.1.toml. Extract only inventoried members and verify individual SHA-256 checksums.",
+      "license": "MIT OR Apache-2.0 for Rust. Hydration retains the component copyright and license texts. Rustdoc static.files contains additional font notices.",
+      "reproduction": "Fetch the pinned official Rust component. Extract the inventoried reference files and original component notices and verify individual SHA-256 checksums.",
       "scope": "Matching Rust address APIs, integer/trait docs, Cargo, test and doctest documentation. Selected local API pages with static assets.",
       "required": true,
       "offline_after_hydration": true,
@@ -422,23 +410,14 @@
       "sha256": "c6ad763d795e1d6ad98c824e33380e5e334d541dc05746da1ca9292826de7f91",
       "download_url": "https://static.rust-lang.org/dist/2026-11-27/rust-docs-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
       "archive_prefix": "rust-docs-1.100.1-x86_64-unknown-linux-gnu/rust-docs/share/doc/rust/html",
-      "inventory": "docs/rust/rust-docs-files.json"
-    },
-    {
-      "id": "rust-component-notices",
-      "category": "tooling",
-      "kind": "snapshot",
-      "canonical_url": "https://static.rust-lang.org/dist/channel-rust-1.100.1.toml",
-      "version": "1.100.1",
-      "path": "docs/rust/notices",
-      "retrieved": "2026-12-09",
-      "license": "MIT OR Apache-2.0 for Rust. Component copyright and MIT notices are in docs/rust/notices. The Apache-2.0 text and separate font notices are available in hydrated Rustdoc static.files.",
-      "reproduction": "Copy the copyright, MIT license, version and Git revision files from the exact distributed components.",
-      "scope": "Component copyright, license and version evidence.",
-      "required": true,
-      "offline_after_hydration": true,
-      "commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
-      "inventory": "docs/rust/notices-files.json"
+      "inventory": "docs/rust/rust-docs-files.json",
+      "archive_root_files": [
+        "COPYRIGHT",
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "git-commit-hash",
+        "version"
+      ]
     },
     {
       "id": "lean-reference-manual",
@@ -532,7 +511,7 @@
       "license": "CC BY 4.0 for the rendered book, including examples as published. Preserve the book’s license page and original attributions. Repository build and support code are outside this source.",
       "reproduction": "Fetch the 71 HTML pages listed in the inventory from the official Netlify deployment recorded for the full commit. Verify every page against SHA-256. Read files as text or extract their text with Pandoc.",
       "scope": "Complete rendered Functional Programming in Lean reading pages, including dependent types, tactics, and programming with proofs. Site assets and separate repository tooling are outside the reading copy.",
-      "required": true,
+      "required": false,
       "offline_after_hydration": true,
       "commit": "5c905a946bcaefd4b3d33248501e39f03e6edf3e",
       "inventory": "docs/lean/fp-lean-files.json",

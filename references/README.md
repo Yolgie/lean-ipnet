@@ -10,11 +10,15 @@ After checking out the corpus revision in a new sandbox, run this from the repos
 python3 references/scripts/corpus.py hydrate
 ```
 
-This single command initializes the pinned Git submodules, downloads and checks all listed references, and validates the resulting corpus. It uses Git 2.x, Python 3.11+ and `curl`. The Rust and Lean compilers are needed only for later development or comparison work. The setup downloads about **120 MiB** and needs about **300 MiB** of free disk for the checkouts, reference files and temporary extraction. [Validation record](VALIDATION.md)
+This single command initializes the pinned Git submodules, downloads and checks the listed references, and validates the resulting corpus. It uses Git 2.x, Python 3.11+ and `curl`. The Rust and Lean compilers are needed only for later development or comparison work. The setup downloads about **120 MiB** and needs about **300 MiB** of free disk for the checkouts, reference files and temporary extraction. [Validation record](VALIDATION.md)
 
-The download list is [manifest.json](manifest.json). It includes names, official URLs and SHA-256 checksums for all 12 RFCs, including RFC 791. Setup also retrieves the published `ipnet` crate and API, selected Rust and Lean sources and docs, and *Functional Programming in Lean*. It uses the official sources, verifies their pins and keeps downloaded files outside Git. Published issue summaries, provenance, inventories and notices are committed.
+The download list is [manifest.json](manifest.json). It includes names, official URLs and SHA-256 checksums for all 12 RFCs, including RFC 791. Setup also retrieves the published `ipnet` crate and API, selected Rust and Lean sources and docs, and *Functional Programming in Lean*. It uses the official sources, verifies their pins and keeps downloaded files outside Git. Project-authored summaries, provenance, checksum inventories and errata records are committed. The Rust component notices are extracted from the same verified archives as the documentation and source.
 
 A recursive clone (`git clone --recurse-submodules`) can fetch the submodules early. Hydration runs `git submodule update --init --recursive` as needed, checks the exact gitlinks, and fetches full `ipnet` history. It reuses valid existing files. If it finds a damaged download, it identifies the path so you can move it aside and rerun the same command.
+
+Hydration attempts optional material after the required sources and reports any optional download failures. An unavailable optional tutorial does not block the IPv4 corpus. To skip optional downloads, including *Functional Programming in Lean*, the selected Mathlib files and deferred RFCs, run `python3 references/scripts/corpus.py hydrate --required-only`.
+
+If you hydrated an older revision before the Rust notices moved into the extracted components, move the affected `docs/rust/1.100.1/src/` and `docs/rust/1.100.1/html/` directories under `references/` aside and rerun hydration. The error message identifies the first affected path.
 
 After setup, agents can read the references offline. Run this check any time, including in a sandbox with the network disabled.
 

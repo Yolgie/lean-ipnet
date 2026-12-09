@@ -12,7 +12,11 @@ python3 references/scripts/corpus.py hydrate
 
 The command checked out full `ipnet` history at `2993c8b05f14a72bc7c719059be1bc2117087ac3`, the Lean reference manual at `496fa422a51fb9e721b34d08fa5f5c340f54767c`, and *Theorem Proving in Lean 4* at `4d0b254baf648ec35faaf90aacaf67778848da01`. The exact gitlinks are in [manifest.json](manifest.json). For `ipnet`, `git rev-parse --is-shallow-repository` reports `false` and the pin has 320 commits in its history.
 
-All 12 RFC texts were fetched directly from the RFC Editor, including RFC 791. The resolver also verified the published crate, docs.rs archive and 33 shared assets, the requested parts of `rust-src` and `rust-docs`, the Lean source selections, and 71 published FP in Lean pages. The current corpus validates **29 local source entries with zero required failures**. Hydration left the working tree clean. The hydrated `references/` tree uses about **138 MiB**, with roughly **60–76 MiB** in Git submodule object stores. Toolchain installations are separate.
+All 12 RFC texts were fetched directly from the RFC Editor, including RFC 791. The resolver also verified the published crate, docs.rs archive and 33 shared assets, the requested parts of `rust-src` and `rust-docs`, the Lean source selections, and 71 published FP in Lean pages. The current corpus validates **28 local source entries with zero required failures**. Hydration left the working tree clean. The hydrated `references/` tree uses about **138 MiB**, with roughly **60–76 MiB** in Git submodule object stores. Toolchain installations are separate.
+
+The Rust component notices are extracted from the same verified archives as the documentation and source. Both components supply identical notice and version files, including their copyright and license texts. The corpus preserves them with their corresponding local component. The parent repository keeps the manifests, exact file inventories and researched records that hydration uses for verification. The issue index and RFC errata are dated research snapshots.
+
+In a fresh checkout, `python3 references/scripts/corpus.py hydrate --required-only` validated 22 required entries. It extracted both sets of Rust component notices and skipped the optional book and RFCs. A default run with a simulated FP in Lean hosting failure reported the book missing and passed the required checks. A subsequent default run fetched the book and passed all 28 entries.
 
 ## Offline validation
 

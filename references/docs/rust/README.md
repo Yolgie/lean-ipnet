@@ -1,6 +1,6 @@
 # Rust reference and comparison tooling
 
-Stable Rust **1.100.1** (`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), distribution 2026-11-27, `x86_64-unknown-linux-gnu`. The official `rust-src` and `rust-docs` xz archive pins agree with the release distribution manifest. Hydration extracts only the hashed selections and retains the licenses and copyright notices. [Distribution manifest](https://static.rust-lang.org/dist/channel-rust-1.100.1.toml)
+Stable Rust **1.100.1** (`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), distribution 2026-11-27, `x86_64-unknown-linux-gnu`. The official `rust-src` and `rust-docs` xz archive pins agree with the release distribution manifest. Hydration extracts the hashed selections and each component’s original `COPYRIGHT`, `LICENSE-MIT`, `LICENSE-APACHE`, `version` and `git-commit-hash` from the same archives. [Distribution manifest](https://static.rust-lang.org/dist/channel-rust-1.100.1.toml)
 
 | Read locally after hydration | Source ID and use |
 | --- | --- |
