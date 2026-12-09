@@ -2,4 +2,3 @@
 standards/*.json -text
 standards/errata/*.json -text
 docs/rust/notices/** -text
-docs/lean/fp-lean-LICENSE-ASSETS.txt -text

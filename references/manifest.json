@@ -546,22 +546,6 @@
       ]
     },
     {
-      "id": "lean-fp-lean-license",
-      "category": "informative",
-      "kind": "snapshot",
-      "canonical_url": "https://raw.githubusercontent.com/leanprover/fp-lean/5c905a946bcaefd4b3d33248501e39f03e6edf3e/LICENSE-ASSETS",
-      "version": "release-2026-11-3",
-      "path": "docs/lean/fp-lean-LICENSE-ASSETS.txt",
-      "retrieved": "2026-12-09",
-      "license": "Upstream Creative Commons Attribution 4.0 license text. The book’s original attribution is in Introduction/index.html.",
-      "reproduction": "Fetch unchanged LICENSE-ASSETS from the exact upstream commit and compare SHA-256.",
-      "scope": "Local copy of the legal terms for the rendered book.",
-      "required": true,
-      "offline_after_hydration": true,
-      "commit": "5c905a946bcaefd4b3d33248501e39f03e6edf3e",
-      "sha256": "c98420a23a5d070c5e2cfd582967e3cc71bed4af020de595c64eab2ceec2682c"
-    },
-    {
       "id": "ipnet-issue-index",
       "category": "informative",
       "kind": "snapshot",

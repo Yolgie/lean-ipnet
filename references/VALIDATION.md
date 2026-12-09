@@ -12,7 +12,7 @@ python3 references/scripts/corpus.py hydrate
 
 The command checked out full `ipnet` history at `2993c8b05f14a72bc7c719059be1bc2117087ac3`, the Lean reference manual at `496fa422a51fb9e721b34d08fa5f5c340f54767c`, and *Theorem Proving in Lean 4* at `4d0b254baf648ec35faaf90aacaf67778848da01`. The exact gitlinks are in [manifest.json](manifest.json). For `ipnet`, `git rev-parse --is-shallow-repository` reports `false` and the pin has 320 commits in its history.
 
-All 12 RFC texts were fetched directly from the RFC Editor, including RFC 791. The resolver also verified the published crate, docs.rs archive and 33 shared assets, the requested parts of `rust-src` and `rust-docs`, the Lean source selections, and 71 published FP in Lean pages. The local material covers **30 source entries with zero required failures**. Hydration left the working tree clean. The hydrated `references/` tree uses about **138 MiB**, with roughly **60–76 MiB** in Git submodule object stores. Toolchain installations are separate.
+All 12 RFC texts were fetched directly from the RFC Editor, including RFC 791. The resolver also verified the published crate, docs.rs archive and 33 shared assets, the requested parts of `rust-src` and `rust-docs`, the Lean source selections, and 71 published FP in Lean pages. The current corpus validates **29 local source entries with zero required failures**. Hydration left the working tree clean. The hydrated `references/` tree uses about **138 MiB**, with roughly **60–76 MiB** in Git submodule object stores. Toolchain installations are separate.
 
 ## Offline validation
 
@@ -23,7 +23,7 @@ python3 "$socket_filter" python3 references/scripts/corpus.py validate
 python3 "$socket_filter" python3 references/scripts/corpus.py hydrate
 ```
 
-Local checks read RFC 791’s 32-bit address fields, the Lean and Rust reference sources, and the published `Ipv4Net` API. All 14 in-scope API anchors were present. The shared asset paths resolved locally across all 45 HTML pages of the `ipnet` export. Pandoc read the `Ipv4Net` documentation and the FP in Lean book with sockets disabled. Appending bytes to the required RFC 791 failed validation with a checksum mismatch. Removing the optional RFC 4007 reported it missing and returned success for the required sources. Restoring both returned the full count of 30. Earlier isolated checks also verified failure on a missing required file or a corrupted crate.
+Local checks read RFC 791’s 32-bit address fields, the Lean and Rust reference sources, and the published `Ipv4Net` API. All 14 in-scope API anchors were present. The shared asset paths resolved locally across all 45 HTML pages of the `ipnet` export. Pandoc read the `Ipv4Net` documentation and the FP in Lean book with sockets disabled. Appending bytes to the required RFC 791 failed validation with a checksum mismatch. Removing the optional RFC 4007 reported it missing and returned success for the required sources. Restoring both returned the full count. Earlier isolated checks also verified failure on a missing required file or a corrupted crate.
 
 ## Upstream compiler and test checks
 
