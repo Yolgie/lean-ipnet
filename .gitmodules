@@ -1,0 +1,12 @@
+[submodule "references/upstream/ipnet"]
+	path = references/upstream/ipnet
+	url = https://github.com/krisprice/ipnet
+	shallow = false
+[submodule "references/docs/lean/reference-manual"]
+	path = references/docs/lean/reference-manual
+	url = https://github.com/leanprover/reference-manual
+	shallow = true
+[submodule "references/docs/lean/theorem-proving"]
+	path = references/docs/lean/theorem-proving
+	url = https://github.com/leanprover/theorem_proving_in_lean4
+	shallow = true

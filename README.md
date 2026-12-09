@@ -78,18 +78,27 @@ The directory layout is provisional; Lake module paths should be chosen to keep 
 
 ## Local reference corpus
 
-The research phase precedes specification and implementation. `references/README.md` is the entry point; a source manifest records versions, commits or checksums, origin, licensing and local paths. Prefer Git submodules pinned to exact commits for suitable upstream repositories, and verbatim snapshots of redistributable standalone documents. Keep generated or separately fetched material reproducible via a hydration script where necessary. Reference code is evidence, not a production dependency or implementation template.
+The research phase precedes specification and implementation. In each new sandbox, run this command from the repository root before working offline.
+
+```sh
+python3 references/scripts/corpus.py hydrate
+```
+
+The command initializes the pinned submodules, fetches and verifies the references, and reports any missing optional material. [Reference corpus guide](references/README.md)
+
+The source manifest records versions, commits or checksums, origin, licensing and local paths. Git submodules pin upstream repositories. The setup command retrieves the remaining references as verified local files. Reference code is evidence, not a production dependency or implementation template.
 
 After initial hydration, agents should work from the local corpus and installed, pinned toolchains. Missing or contradictory evidence must be reported rather than silently resolved through untracked research. Keep the corpus separate from normative specifications and update it only through reviewable changes.
 
 ## References
 
-- [Rust ipnet repository](https://github.com/krisprice/ipnet)
-- [ipnet 2.12.2 API documentation](https://docs.rs/ipnet/2.12.2/ipnet/)
-- [ipnet 2.12.2 source](https://docs.rs/crate/ipnet/2.12.2/source/)
-- [RFC 4632 — Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632)
-- [RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021)
-- [Lean 4 documentation](https://lean-lang.org/documentation/)
+- [Pinned Rust ipnet submodule](references/upstream/ipnet/)
+- [ipnet 2.12.3 API documentation after hydration](references/docs/rust/ipnet-2.12.3/ipnet/index.html)
+- [Published ipnet 2.12.3 source after hydration](references/upstream/artifacts/ipnet-2.12.3/src/lib.rs)
+- [RFC 791 — Internet Protocol](references/standards/rfc/rfc791.txt)
+- [RFC 4632 — Classless Inter-domain Routing (CIDR)](references/standards/rfc/rfc4632.txt)
+- [RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](references/standards/rfc/rfc3021.txt)
+- [Lean 4 documentation index](references/docs/lean/README.md)
 
 ## Credits and attribution
 
@@ -102,7 +111,7 @@ This is an independent project, not an official port of or endorsement by `ipnet
 Original project contributions, including implementation, formal specifications, proofs, tests and documentation, are dual-licensed at your option under either:
 
 - [MIT](LICENSE-MIT)
-- [Apache License, Version 2.0](LICENSE-APACHE)
+- [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 SPDX license expression: `MIT OR Apache-2.0`.
 
