@@ -14,9 +14,11 @@ python3 references/scripts/corpus.py hydrate \
 python3 references/scripts/corpus.py validate
 ```
 
-For a new clone use `git clone --recurse-submodules https://github.com/Yolgie/lean-ipnet.git` and check out the reviewed corpus commit. Run `git submodule update --init --recursive` after changing the parent revision. The three submodule URLs are canonical HTTPS and the checkout uses their pinned gitlinks. Git is advised to fetch shallow history. Checkout and hydration need network access. Validation uses local files and Git metadata and works after disconnecting.
+For a new clone use `git clone --recurse-submodules https://github.com/Yolgie/lean-ipnet.git` and check out the reviewed corpus commit. Run `git submodule update --init --recursive` after changing the parent revision. The three submodule URLs are canonical HTTPS and the checkout uses their pinned gitlinks. Git fetches the full `ipnet` history and is advised to fetch shallow history for the two Lean documentation submodules. Checkout and hydration need network access. Validation uses local files and Git metadata and works after disconnecting.
 
-Hydration uses Git 2.x, Python 3.11+, `curl`, and the 64-bit Linux Rust **1.100.1** compiler and rustdoc. `rg` is useful for navigation. Lean is unnecessary for reading or validating the corpus. Budget roughly **100 MiB of network transfer** for shallow Git and artifact fetches and **300 MiB of free disk** for checkout, Git objects, generated files and temporary extraction. [Validation record](VALIDATION.md)
+To update an existing shallow `ipnet` checkout, run `git -C references/upstream/ipnet fetch --unshallow --tags origin` after initializing submodules. Fetching history preserves the checkout at the pinned release commit.
+
+Hydration uses Git 2.x, Python 3.11+, `curl`, and the 64-bit Linux Rust **1.100.1** compiler and rustdoc. `rg` is useful for navigation. Lean is unnecessary for reading or validating the corpus. Budget roughly **100 MiB of network transfer** for submodule and artifact fetches and **300 MiB of free disk** for checkout, Git objects, generated files and temporary extraction. [Validation record](VALIDATION.md)
 
 Hydration skips valid existing outputs, checks before writing, and uses temporary files before publishing each ignored output. If an ignored generated or downloaded output is damaged, the script identifies its path. Move that output aside and rerun hydration. Committed snapshots must be repaired from Git or the verified official bytes. The archive checksums, allowlisted members and generation recipe are in [manifest.json](manifest.json).
 
@@ -30,11 +32,11 @@ Hydration skips valid existing outputs, checks before writing, and uses temporar
 
 | Material | Local location | Availability |
 | --- | --- | --- |
-| Pinned upstream repo | `upstream/ipnet/` | Git submodule, exact release commit |
+| Pinned upstream repo | `upstream/ipnet/` | Git submodule, full history, exact release commit |
 | Published crate and expanded crate source | `upstream/artifacts/` | Hydrated, ignored, byte-checked |
 | Standards, RFC status and separate errata | `standards/` | Committed RFC bytes and factual metadata |
 | Matching `ipnet` API, Rust std/core and tooling | `docs/rust/` | Hydrated HTML and selected source, committed inventory and notices |
-| Lean manual, theorem tutorial, Lean/Lake source and optional Mathlib selections | `docs/lean/` | Two Git submodules and committed text snapshots |
+| Lean manual, theorem tutorial, Lean/Lake source and optional Mathlib selections | `docs/lean/` | Two Git submodules plus a hydrated selection with pinned paths and checksums |
 | Relevant upstream reports | `issues/` | Original summaries and factual records |
 
 ## Handoff

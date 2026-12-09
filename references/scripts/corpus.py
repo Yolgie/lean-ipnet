@@ -2,6 +2,7 @@
 """Hydrate pinned references or check their availability without a network."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -12,11 +13,13 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-KINDS = {"submodule", "snapshot", "archive", "file", "generated", "external"}
+HYDRATED_KINDS = {"archive", "file", "fileset", "generated"}
+KINDS = HYDRATED_KINDS | {"submodule", "snapshot", "external"}
 CATEGORIES = {"standard", "upstream behavior", "tooling", "informative"}
 
 
@@ -85,7 +88,7 @@ def load_manifest():
             if path in local_paths:
                 raise ValueError(f"duplicate source path: {path}")
             local_paths.add(path)
-        if kind == "submodule" or "commit" in source:
+        if kind in {"submodule", "fileset"} or "commit" in source:
             if not valid_hash(source.get("commit"), 40):
                 raise ValueError(f"invalid commit for {key}")
         if kind in {"archive", "file"} or "sha256" in source:
@@ -95,9 +98,13 @@ def load_manifest():
             relative_path(source["archive_prefix"])
         if kind in {"archive", "snapshot"} and "sha256" not in source and "inventory" not in source:
             raise ValueError(f"missing snapshot checksums for {key}")
-        if kind == "archive" and not inventory(source):
-            raise ValueError(f"missing archive inventory for {key}")
-        inventory(source)
+        hashes = inventory(source)
+        if kind in {"archive", "fileset"} and not hashes:
+            raise ValueError(f"missing file inventory for {key}")
+        if kind == "fileset" and not re.fullmatch(
+            r"https://github\.com/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", source["canonical_url"],
+        ):
+            raise ValueError(f"expected a GitHub repository URL for {key}")
         for name in source.get("required_entries", []):
             relative_path(name)
         sources[key] = source
@@ -133,6 +140,8 @@ def check_submodule(path, source):
         raise ValueError(f"uninitialized submodule at {repo_path}")
     if git("rev-parse", "HEAD", cwd=path) != source["commit"]:
         raise ValueError(f"unexpected checkout commit at {repo_path}")
+    if source.get("full_history") and git("rev-parse", "--is-shallow-repository", cwd=path) != "false":
+        raise ValueError(f"shallow checkout at {repo_path}; fetch --unshallow from origin")
     if git("status", "--porcelain", "--untracked-files=no", cwd=path):
         raise ValueError(f"modified tracked submodule files at {repo_path}")
 
@@ -233,6 +242,19 @@ def download(url, output, digest):
     check_file(output, digest)
 
 
+def download_fileset(source, output):
+    repo = source["canonical_url"].removeprefix("https://github.com/")
+    base = f"https://raw.githubusercontent.com/{repo}/{source['commit']}/"
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        downloads = []
+        for name, digest in inventory(source).items():
+            target = output / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            downloads.append(pool.submit(download, base + quote(name), target, digest))
+        for result in downloads:
+            result.result()
+
+
 def extract(source, artifact, output):
     prefix = source["archive_prefix"] + "/"
     pending = dict(inventory(source))
@@ -284,7 +306,7 @@ def hydrate(sources, rust_bin):
             check_source(source)
     for key, source in sources.items():
         kind = source["kind"]
-        if kind not in {"archive", "file", "generated"}:
+        if kind not in HYDRATED_KINDS:
             continue
         try:
             check_source(source)
@@ -309,6 +331,8 @@ def hydrate(sources, rust_bin):
                 generate(source, sources, rust_bin, output)
             elif kind == "file":
                 download(source["download_url"], output, source["sha256"])
+            elif kind == "fileset":
+                download_fileset(source, output)
             else:
                 if "artifact" in source:
                     artifact = ROOT / sources[source["artifact"]]["path"]

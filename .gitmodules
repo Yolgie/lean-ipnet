@@ -1,7 +1,7 @@
 [submodule "references/upstream/ipnet"]
 	path = references/upstream/ipnet
 	url = https://github.com/krisprice/ipnet
-	shallow = true
+	shallow = false
 [submodule "references/docs/lean/reference-manual"]
 	path = references/docs/lean/reference-manual
 	url = https://github.com/leanprover/reference-manual

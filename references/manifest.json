@@ -27,8 +27,8 @@
       "path": "upstream/ipnet",
       "retrieved": "2026-12-09",
       "license": "MIT OR Apache-2.0; LICENSE-MIT and LICENSE-APACHE in both Git and crate.",
-      "reproduction": "git submodule update --init --recursive with manifest gitlink.",
-      "scope": "Entire upstream Git revision with library, integration/unit tests, doc examples, licenses, README, features and release notes.",
+      "reproduction": "git submodule update --init --recursive with manifest gitlink and full upstream history. For an existing shallow submodule, run git fetch --unshallow --tags origin inside it.",
+      "scope": "Whole upstream library and Git history with integration/unit tests, doc examples, licenses, README, features and release notes.",
       "required": true,
       "offline_after_hydration": true,
       "commit": "2993c8b05f14a72bc7c719059be1bc2117087ac3",
@@ -45,7 +45,8 @@
         "tests/ipv6_compression.rs",
         "tests/heapless.rs",
         "tests/schemars.rs"
-      ]
+      ],
+      "full_history": true
     },
     {
       "id": "ipnet-crate",
@@ -480,13 +481,13 @@
     {
       "id": "lean4-source",
       "category": "tooling",
-      "kind": "snapshot",
+      "kind": "fileset",
       "canonical_url": "https://github.com/leanprover/lean4",
       "version": "v4.36.0",
       "path": "docs/lean/lean4-v4.36.0",
       "retrieved": "2026-12-09",
       "license": "Apache-2.0 for selected Lean and Lake source. Keep root LICENSE and aggregate LICENSES from upstream.",
-      "reproduction": "Copy the allowlisted unchanged files from official Lean v4.36.0 Git source or the commit archive. Compare src/ against installed Lean sources.",
+      "reproduction": "Fetch only the inventoried regular files from raw.githubusercontent.com/leanprover/lean4 at the full commit SHA. Verify every file with SHA-256. The src/ files were also compared against the installed Lean toolchain.",
       "scope": "Lean Nat/UInt/BitVec, tactic source, Lake README, and sample Lean, TOML and C FFI layouts.",
       "required": true,
       "offline_after_hydration": true,
@@ -498,13 +499,13 @@
     {
       "id": "mathlib-excerpts",
       "category": "informative",
-      "kind": "snapshot",
+      "kind": "fileset",
       "canonical_url": "https://github.com/leanprover-community/mathlib4",
       "version": "v4.36.0",
       "path": "docs/lean/mathlib-v4.36.0",
       "retrieved": "2026-12-09",
       "license": "Apache-2.0; upstream LICENSE and source copyright headers preserved.",
-      "reproduction": "Fetch exact allowlisted files by commit from the official repository and verify SHA-256.",
+      "reproduction": "Fetch only the inventoried regular files from raw.githubusercontent.com/leanprover-community/mathlib4 at the full commit SHA. Verify every file with SHA-256.",
       "scope": "Optional discoverability for finite sets, natural intervals, bitwise operations and BitVec; imported dependencies are outside this source reading set.",
       "required": false,
       "offline_after_hydration": true,

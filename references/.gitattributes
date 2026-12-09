@@ -2,6 +2,4 @@
 standards/rfc/*.txt -text
 standards/*.json -text
 standards/errata/*.json -text
-docs/lean/lean4-v4.36.0/** -text
-docs/lean/mathlib-v4.36.0/** -text
 docs/rust/notices/** -text

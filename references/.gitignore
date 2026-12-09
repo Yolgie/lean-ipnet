@@ -1,5 +1,7 @@
 /upstream/artifacts/
 /docs/rust/1.100.1/
 /docs/rust/ipnet-2.12.3/
+/docs/lean/lean4-v4.36.0/
+/docs/lean/mathlib-v4.36.0/
 /scripts/__pycache__/
 /.hydrate-*/

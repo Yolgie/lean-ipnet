@@ -1,6 +1,6 @@
 # Lean and proof-engineering references
 
-Corpus toolchain Lean **4.36.0**, `x86_64-unknown-linux-gnu`, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Use files as searchable reference text. The examples below are upstream research artifacts. The project toolchain and proof policy are open for review.
+Corpus toolchain Lean **4.36.0**, `x86_64-unknown-linux-gnu`, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Initialize the two submodules and hydrate the selected Lean and Mathlib files before following the local links. Use the resulting files as searchable reference text. The examples below are upstream research artifacts. The project toolchain and proof policy are open for review.
 
 | Topic | Local entry point |
 | --- | --- |

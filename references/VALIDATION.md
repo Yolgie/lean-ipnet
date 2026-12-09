@@ -24,7 +24,15 @@ The host denied `unshare -n`. Offline validation, idempotent hydration and sourc
 
 Temporary negative checks exercised both availability classes. Removing the optional RFC 4291 snapshot reported `MISSING/INVALID OPTIONAL rfc-4291` and returned zero. Removing the required Rust `Ipv4Addr` HTML page reported `MISSING/INVALID REQUIRED rust-docs` and returned one. Appending bytes to the crate produced `SHA-256 mismatch` and exit one. Restoring each file returned validation to zero required failures. Optional links were reported as links. The working tree stayed clean after hydration and validation.
 
-The hydrated `references/` tree is about **120 MiB** on disk, with roughly **60–76 MiB** more in the three shallow submodule object stores across the two checkouts. The reference manual and theorem tutorial account for about **90 MiB** of the checked-out tree. Hydrated Rust and `ipnet` documentation/source account for about **29 MiB**. The official Rust component downloads total about **30 MiB** compressed and their large archives are discarded after extraction. Toolchain installations are separate.
+The hydrated `references/` tree is about **120 MiB** on disk, with roughly **60–76 MiB** more in submodule object stores across the test checkouts. The reference manual and theorem tutorial account for about **90 MiB** of the checked-out tree. Hydrated Rust and `ipnet` documentation/source account for about **29 MiB**. The official Rust component downloads total about **30 MiB** compressed and their large archives are discarded after extraction. Toolchain installations are separate.
+
+## Repository size and full upstream history
+
+The reference corpus tracks approximately **1.12 MB** of data in the parent repository, primarily the original RFC snapshots. The submodules contribute three gitlinks to the parent tree. Their checkouts and the hydrated outputs account for the rest of the disk footprint above.
+
+A fresh checkout ran `git submodule update --init --recursive` and then hydrated the Lean and Mathlib selections directly from their pinned upstream Git commits. The hydrator verified all 79 file hashes. Offline validation found 25 local source entries with zero required failures. A second hydration with sockets disabled reused both selections. Local inspection read the hydrated Lean `BitVec` source and Mathlib finite-set source.
+
+A separate clean checkout ran `git submodule update --init -- references/upstream/ipnet`. `git -C references/upstream/ipnet rev-parse --is-shallow-repository` returned `false`, and `git -C references/upstream/ipnet rev-list --count HEAD` returned 320 at the pinned release commit. The validation command requires this submodule to have full history.
 
 ## Upstream compiler and test checks
 
