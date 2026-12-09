@@ -14,4 +14,4 @@
 | RFC 5952 [6272](https://www.rfc-editor.org/errata/eid6272) and [8554](https://www.rfc-editor.org/errata/eid8554) | Held | Deferred :: presentation and the relationship between text recommendations and zone identifiers. |
 | RFC 4007 [8553](https://www.rfc-editor.org/errata/eid8553) | Held | Deferred syntax ambiguity for zone identifiers. Also see RFC 9844 for UI guidance. |
 
-The official feed contained no entries for RFC 3021, RFC 950, RFC 2644 or RFC 5737 at retrieval. RFC 791 entries cover base IP protocol text and are indexed even though its plain text is link-only. The local index keeps rejected records for traceability. The table contains original factual summaries and leaves the submitted text and verifier notes at the official links.
+The official feed contained no entries for RFC 3021, RFC 950, RFC 2644 or RFC 5737 at retrieval. RFC 791 entries cover the base IP protocol. Hydration fetches the original text directly from the RFC Editor. The local index keeps rejected records for traceability. The table contains original factual summaries and leaves the submitted text and verifier notes at the official links.

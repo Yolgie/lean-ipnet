@@ -12,16 +12,18 @@ Stable Rust **1.100.1** (`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), distributi
 
 ## `ipnet` feature and generation record
 
-The published crate's `Cargo.toml` and `Cargo.toml.orig`, and the Git `Cargo.toml`, record the full feature graph. The generated default HTML uses `std` and `alloc`. The compiler checks also exercised alloc-only and core-only configurations. `aggregate` is available with `alloc`; `std` enables it by default. The `serde`, `heapless`, `schemars08` and `schemars1` code and tests were retained for future use. The legacy aliases `json`, `schemars` and `ser_as_str` are documented in the manifests. For `ser_as_str`, use the manifest edge and the feature-gated source as evidence: the alias enables `heapless` as a dependency and does not by itself enable the `serde` feature.
+The published crate's `Cargo.toml` and `Cargo.toml.orig`, and the Git `Cargo.toml`, record the full feature graph. The published default HTML uses `std` and `alloc`. The compiler checks also exercised alloc-only and core-only configurations. `aggregate` is available with `alloc`; `std` enables it by default. The `serde`, `heapless`, `schemars08` and `schemars1` code and tests were retained for future use. The legacy aliases `json`, `schemars` and `ser_as_str` are documented in the manifests. For `ser_as_str`, use the manifest edge and the feature-gated source as evidence: the alias enables `heapless` as a dependency and does not by itself enable the `serde` feature.
 
-From the expanded crate root, the default local generation command is:
+Hydration verifies the docs.rs ZIP and retrieves the shared Rustdoc styles, scripts, fonts and notices by checksum. It rewrites the shared asset paths in the local HTML so the pages, source view and search assets can be read locally. The unmodified ZIP remains in `upstream/artifacts/`. Build 5547120 used `1.102.0-nightly (6181cc4f0 2026-11-28)` with `--cfg docsrs` and the default features. Rust standard library links also have the local entries indexed above. [Build log](https://docs.rs/crate/ipnet/2.12.3/builds/5547120)
+
+For the research cross-check, the same crate was documented with stable Rust 1.100.1. From the expanded crate root, the command used was:
 
 ```sh
 "$rust_bin/rustdoc" --edition 2018 --crate-name ipnet --crate-type lib \
   --cfg 'feature="std"' --cfg 'feature="alloc"' src/lib.rs --out-dir "$doc_out"
 ```
 
-The hydration script checks the exact build of `rustc` and `rustdoc`. It uses no build scripts, Cargo dependency resolution or optional crates for this command. docs.rs build 5547120 used `1.102.0-nightly (6181cc4f0 2026-11-28)` with `--cfg docsrs`, unstable rustdoc flags, target-specific roots and the hosted static asset path. The default features and crate API inputs match. Toolchain-rendered standard trait entries, HTML presentation, asset layout and external link destinations can differ. The exact docs.rs zip and digest are recorded in the release evidence; the zip references hosted shared assets. [Build log](https://docs.rs/crate/ipnet/2.12.3/builds/5547120) · [Published feature list](https://docs.rs/crate/ipnet/2.12.3/features)
+The stable and published output were compared for the in-scope API anchors. Rendering and compiler-provided trait entries can differ. The manifest records the pinned published export and the local assets. [Published feature list](https://docs.rs/crate/ipnet/2.12.3/features)
 
 ## Later differential comparison
 

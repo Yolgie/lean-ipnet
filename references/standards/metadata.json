@@ -61,8 +61,8 @@
         "STD5"
       ],
       "sections": "2.3, 3.1, 3.2, Appendix B",
-      "rationale": "Original IPv4 wire protocol specification and octet order. The official text is available for direct local reading; redistribution evidence remains inconclusive.",
-      "local": false,
+      "rationale": "Original IPv4 wire protocol specification and octet order. Hydrate by direct download into ignored local storage; redistribution evidence remains inconclusive.",
+      "local": true,
       "official_info": "https://www.rfc-editor.org/info/rfc791"
     },
     {
@@ -191,8 +191,8 @@
       "obsoleted_by": [],
       "also": [],
       "sections": "6, 11",
-      "rationale": "Deferred zone context, beyond bare ipnet address values. Excluded from local snapshots.",
-      "local": false,
+      "rationale": "Deferred zone context for IPv6 compatibility. Included as an offline reading source, outside bare IPv4 or IPv6 address arithmetic.",
+      "local": true,
       "official_info": "https://www.rfc-editor.org/info/rfc4007"
     },
     {

@@ -2,43 +2,28 @@
 
 Tested on **2026-12-09** with Git 2.56.1, Python 3.12.14, curl 8.14.1 and the installed Rust `1.100.1` toolchain on `x86_64-unknown-linux-gnu`. The installed Lean reported `4.36.0` and Lake `5.0.0-src+611c117`. The following paths and reports refer to the tested corpus, with full pins in [manifest.json](manifest.json).
 
-## Clean checkout and offline operation
+## One-command sandbox initialization
 
-A staged snapshot was tested in an isolated local clone. All three submodules were initialized over their canonical HTTPS remotes. The output directories started empty. The submodule checkouts matched the exact gitlinks for `ipnet` (`2993c8b05f14a72bc7c719059be1bc2117087ac3`), the manual (`496fa422a51fb9e721b34d08fa5f5c340f54767c`) and TPiL (`4d0b254baf648ec35faaf90aacaf67778848da01`).
+Tested from a clean checkout with empty submodule and download directories and with `rustc` and `lean` absent from `PATH`. The following setup command initialized all three submodules and fetched the entire corpus.
 
 ```sh
-git clone --no-hardlinks --no-checkout "$source_checkout" "$fresh_checkout"
-git -C "$fresh_checkout" checkout --detach "$corpus_snapshot"
-cd "$fresh_checkout"
-git submodule update --init --recursive
-git submodule status --recursive
-python3 references/scripts/corpus.py validate
-python3 references/scripts/corpus.py hydrate --rust-bin "$rust_bin"
-python3 references/scripts/corpus.py validate
 python3 references/scripts/corpus.py hydrate
 ```
 
-The first validation failed as expected before hydration. Hydration fetched the published crate and two pinned Rust distribution archives, verified the checksums, and generated the `ipnet` API. After hydration, validation found **25 local source entries and zero required failures**. A second hydration reused the local material. The validator compared the package and repository paths and content, checked artifact and member checksums, submodule pins, source inventories and generated API entries.
+The command checked out full `ipnet` history at `2993c8b05f14a72bc7c719059be1bc2117087ac3`, the Lean reference manual at `496fa422a51fb9e721b34d08fa5f5c340f54767c`, and *Theorem Proving in Lean 4* at `4d0b254baf648ec35faaf90aacaf67778848da01`. The exact gitlinks are in [manifest.json](manifest.json). For `ipnet`, `git rev-parse --is-shallow-repository` reports `false` and the pin has 320 commits in its history.
 
-The host denied `unshare -n`. Offline validation, idempotent hydration and source navigation were executed with a test-only Linux seccomp filter denying socket creation and connection in the process and descendants. A probe using `socket(AF_INET, SOCK_STREAM)` returned `EPERM` under the same filter. The offline commands were `python3 "$socket_filter" python3 references/scripts/corpus.py validate` and `python3 "$socket_filter" python3 references/scripts/corpus.py hydrate`, where `socket_filter` pointed to the test-only wrapper. Local checks found all initially scoped methods both in the pinned source and in generated API anchors. They also read RFC 4632 §3.1, Rust's `Ipv4Addr::to_bits` definition and the Lean manual's FFI section.
+All 12 RFC texts were fetched directly from the RFC Editor, including RFC 791. The resolver also verified the published crate, docs.rs archive and 33 shared assets, the requested parts of `rust-src` and `rust-docs`, the Lean source selections, and 71 published FP in Lean pages. The local material covers **30 source entries with zero required failures**. Hydration left the working tree clean. The hydrated `references/` tree uses about **138 MiB**, with roughly **60–76 MiB** in Git submodule object stores. Toolchain installations are separate.
 
-Temporary negative checks exercised both availability classes. Removing the optional RFC 4291 snapshot reported `MISSING/INVALID OPTIONAL rfc-4291` and returned zero. Removing the required Rust `Ipv4Addr` HTML page reported `MISSING/INVALID REQUIRED rust-docs` and returned one. Appending bytes to the crate produced `SHA-256 mismatch` and exit one. Restoring each file returned validation to zero required failures. Optional links were reported as links. The working tree stayed clean after hydration and validation.
+## Offline validation
 
-Before adding the FP in Lean pages, the hydrated `references/` tree was about **120 MiB** on disk, with roughly **60–76 MiB** more in submodule object stores across the test checkouts. The reference manual and theorem tutorial account for about **90 MiB** of the checked-out tree. Hydrated Rust and `ipnet` documentation/source account for about **29 MiB**. The official Rust component downloads total about **30 MiB** compressed and their large archives are discarded after extraction. Toolchain installations are separate.
+The host denied `unshare -n`. A test-only Linux seccomp wrapper then denied socket creation and connection in the process and descendants. Creating an IPv4 socket returned `EPERM`. With the filter in place, both of these commands passed. The second run reused the initialized submodules and verified downloads.
 
-## Repository size and full upstream history
+```sh
+python3 "$socket_filter" python3 references/scripts/corpus.py validate
+python3 "$socket_filter" python3 references/scripts/corpus.py hydrate
+```
 
-The reference corpus tracks approximately **1.12 MB** of data in the parent repository, primarily the original RFC snapshots. The submodules contribute three gitlinks to the parent tree. Their checkouts and the hydrated outputs account for the rest of the disk footprint above.
-
-A fresh checkout ran `git submodule update --init --recursive` and then hydrated the Lean and Mathlib selections directly from their pinned upstream Git commits. The hydrator verified all 79 file hashes. Offline validation found 25 local source entries with zero required failures. A second hydration with sockets disabled reused both selections. Local inspection read the hydrated Lean `BitVec` source and Mathlib finite-set source.
-
-A separate clean checkout ran `git submodule update --init -- references/upstream/ipnet`. `git -C references/upstream/ipnet rev-parse --is-shallow-repository` returned `false`, and `git -C references/upstream/ipnet rev-list --count HEAD` returned 320 at the pinned release commit. The validation command requires this submodule to have full history.
-
-## Offline book and optional local RFC 791 copy
-
-Hydration downloaded the 71 book pages from the official deployment tied to the FP in Lean release commit and verified their SHA-256 checksums. The reading copy adds about **17 MiB** of ignored output. The corpus now validates **27 local source entries with zero required failures**. With sockets disabled, Pandoc extracted plain text from the performance chapter and the Introduction’s CC BY 4.0 notice.
-
-The optional [direct-download recipe for RFC 791](SOURCES.md#read-rfc-791-locally) matched the published bytes reviewed for this corpus. Its local copy is ignored by Git and separate from the required validation inputs.
+Local checks read RFC 791’s 32-bit address fields, the Lean and Rust reference sources, and the published `Ipv4Net` API. All 14 in-scope API anchors were present. The shared asset paths resolved locally across all 45 HTML pages of the `ipnet` export. Pandoc read the `Ipv4Net` documentation and the FP in Lean book with sockets disabled. Appending bytes to the required RFC 791 failed validation with a checksum mismatch. Removing the optional RFC 4007 reported it missing and returned success for the required sources. Restoring both returned the full count of 30. Earlier isolated checks also verified failure on a missing required file or a corrupted crate.
 
 ## Upstream compiler and test checks
 
@@ -70,4 +55,4 @@ All three configurations compiled. The default configuration passed **34 unit te
 
 An original scratch probe called the published library directly on the independently derived inputs in [COVERAGE.md](COVERAGE.md). For address `192.0.2.7` and prefix length 29 it observed stored `.7`, range `.0`–`.7`, the expected masks, unequal stored and truncated values, a normalized equal-length split, and inclusive endpoint membership. It also observed self-sibling truth, a `/0` with no parent and full endpoints, two `/32`s from the last `/31`, a singleton `/32` host iterator, and two `/26`s retained across a hole. The examples and observations inform review of contracts.
 
-Generated and published `Ipv4Net` pages were compared for the 14 constructor, mask, canonicalization, containment, split, supernet and aggregate API anchors recorded in the manifest. All were present in both. The docs.rs ZIP and generation toolchains differ as described in the [Rust index](docs/rust/README.md).
+The stable Rust 1.100.1 cross-check and published `Ipv4Net` pages were compared for the 14 constructor, mask, canonicalization, containment, split, supernet and aggregate API anchors recorded in the manifest. All were present in both. The docs.rs ZIP and generation toolchains differ as described in the [Rust index](docs/rust/README.md).

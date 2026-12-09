@@ -1,5 +1,6 @@
 /upstream/artifacts/
 /standards/local/
+/standards/rfc/*.txt
 /docs/rust/1.100.1/
 /docs/rust/ipnet-2.12.3/
 /docs/lean/fp-lean/

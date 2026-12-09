@@ -5,21 +5,22 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
+from posixpath import relpath
 import re
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+from zipfile import BadZipFile, ZipFile
 from urllib.parse import quote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-HYDRATED_KINDS = {"archive", "file", "fileset", "generated"}
-KINDS = HYDRATED_KINDS | {"submodule", "snapshot", "external"}
+HYDRATED_KINDS = {"archive", "file", "fileset", "rustdoc"}
+KINDS = HYDRATED_KINDS | {"submodule", "snapshot"}
 CATEGORIES = {"standard", "upstream behavior", "tooling", "informative"}
 
 
@@ -79,15 +80,12 @@ def load_manifest():
             raise ValueError(f"non-HTTPS source URL for {key}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["retrieved"]):
             raise ValueError(f"malformed retrieval date for {key}")
-        if type(source["required"]) is not bool or source["offline_after_hydration"] is not (kind != "external"):
+        if type(source["required"]) is not bool or source["offline_after_hydration"] is not True:
             raise ValueError(f"inconsistent availability for {key}")
-        if source["required"] and kind == "external":
-            raise ValueError(f"required source has no local material: {key}")
-        if kind != "external":
-            path = relative_path(source["path"])
-            if path in local_paths:
-                raise ValueError(f"duplicate source path: {path}")
-            local_paths.add(path)
+        path = relative_path(source["path"])
+        if path in local_paths:
+            raise ValueError(f"duplicate source path: {path}")
+        local_paths.add(path)
         if kind in {"submodule", "fileset"} or "commit" in source:
             if not valid_hash(source.get("commit"), 40):
                 raise ValueError(f"invalid commit for {key}")
@@ -99,7 +97,7 @@ def load_manifest():
         if kind in {"archive", "snapshot"} and "sha256" not in source and "inventory" not in source:
             raise ValueError(f"missing snapshot checksums for {key}")
         hashes = inventory(source)
-        if kind in {"archive", "fileset"} and not hashes:
+        if kind in {"archive", "fileset", "rustdoc"} and not hashes:
             raise ValueError(f"missing file inventory for {key}")
         if kind == "fileset":
             fileset_base_url(source)
@@ -117,7 +115,7 @@ def git(*args, cwd=PROJECT):
     return subprocess.check_output(["git", "-C", str(cwd), *args], text=True).strip()
 
 
-def check_submodule(path, source):
+def check_submodule_pin(path, source):
     repo_path = path.relative_to(PROJECT).as_posix()
     config = PROJECT / ".gitmodules"
     expected_stage = f"160000 {source['commit']} 0\t{repo_path}"
@@ -134,6 +132,11 @@ def check_submodule(path, source):
     )
     if branch.returncode != 1:
         raise ValueError(f"unexpected submodule branch configuration at {repo_path}")
+
+
+def check_submodule(path, source):
+    check_submodule_pin(path, source)
+    repo_path = path.relative_to(PROJECT)
     if not (path / ".git").is_file():
         raise ValueError(f"uninitialized submodule at {repo_path}")
     if git("rev-parse", "HEAD", cwd=path) != source["commit"]:
@@ -166,18 +169,11 @@ def check_source(source):
         vcs = read_json(path / relative_path(source["vcs_file"]))
         if vcs["git"] != {"sha1": source["commit"]} or vcs["path_in_vcs"] != "":
             raise ValueError(f"unexpected packaged Git metadata in {source['id']}")
-    if kind == "generated":
-        stamp = read_json(path / ".generation.json")
-        if stamp["recipe"] != source["generation"] or not stamp["files"]:
-            raise ValueError(f"generation inputs differ for {source['id']}")
-        for name, digest in stamp["files"].items():
-            if not valid_hash(digest):
-                raise ValueError(f"invalid generated checksum for {name}")
-            check_file(path / relative_path(name), digest)
+    if kind == "rustdoc":
         ipv4 = (path / "ipnet/struct.Ipv4Net.html").read_text(encoding="utf-8")
-        for method in source["generation"]["ipv4_methods"]:
+        for method in source["ipv4_methods"]:
             if f'id="method.{method}"' not in ipv4:
-                raise ValueError(f"generated API missing Ipv4Net::{method}")
+                raise ValueError(f"published API missing Ipv4Net::{method}")
 
 
 def compare_ipnet(sources):
@@ -192,9 +188,11 @@ def compare_ipnet(sources):
     ):
         raise ValueError("ipnet release evidence and source pins disagree")
     if any(sources[key]["commit"] != source["commit"] for key in (
-        "ipnet-git", "ipnet-crate", "ipnet-rustdoc",
+        "ipnet-git", "ipnet-crate", "ipnet-rustdoc", "ipnet-docs-rs-export",
     )):
         raise ValueError("ipnet source commit pins disagree")
+    if meta["docs_rs"]["download_sha256"] != sources["ipnet-docs-rs-export"]["sha256"]:
+        raise ValueError("docs.rs release evidence and export pin disagree")
     packed_paths = set(inventory(source))
     git_paths = set(git("ls-files", cwd=repo).splitlines())
     comparison = meta["package_comparison"]
@@ -209,9 +207,6 @@ def validate(sources):
     required_failures = 0
     available = 0
     for key, source in sources.items():
-        if source["kind"] == "external":
-            print(f"OPTIONAL LINK {key}: {source['scope']}")
-            continue
         try:
             check_source(source)
         except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
@@ -256,11 +251,10 @@ def fileset_base_url(source):
     return f"https://raw.githubusercontent.com/{match[1]}/{source['commit']}/"
 
 
-def download_fileset(source, output):
-    base = fileset_base_url(source)
+def download_files(base, output, hashes):
     with ThreadPoolExecutor(max_workers=8) as pool:
         downloads = []
-        for name, digest in inventory(source).items():
+        for name, digest in hashes.items():
             target = output / name
             target.parent.mkdir(parents=True, exist_ok=True)
             downloads.append(pool.submit(download, base + quote(name), target, digest))
@@ -289,34 +283,59 @@ def extract(source, artifact, output):
         raise ValueError(f"archive missing pinned members: {', '.join(sorted(pending))}")
 
 
-def generate(source, sources, rust_bin, output):
-    gen = source["generation"]
-    env = {"PATH": os.defpath, "LC_ALL": "C", "TZ": "UTC"}
-    rust_bin = rust_bin.resolve()
-    rustc = rust_bin / "rustc"
-    rustdoc = rust_bin / "rustdoc"
-    version = subprocess.check_output([rustc, "--version", "--verbose"], text=True, env=env)
-    actual = dict(line.split(": ", 1) for line in version.splitlines()[1:] if ": " in line)
-    if any(actual[name] != gen["rustc"][name] for name in ("release", "commit-hash", "host")):
-        raise ValueError(f"unexpected Rust toolchain in {rust_bin}: {version.splitlines()[0]}")
-    if subprocess.check_output([rustdoc, "--version"], text=True, env=env).strip() != gen["rustdoc_version"]:
-        raise ValueError(f"unexpected rustdoc version in {rust_bin}")
-    cwd = ROOT / sources[source["inputs"][0]]["path"]
-    subprocess.run([rustdoc, *gen["arguments"], "--out-dir", output], cwd=cwd, env=env, check=True)
-    (output / ".lock").unlink(missing_ok=True)
-    files = {
-        path.relative_to(output).as_posix(): sha256(path)
-        for path in sorted(output.rglob("*")) if path.is_file()
+def unpack_rustdoc(source, sources, output):
+    published = sources[source["artifact"]]
+    zip_path = ROOT / published["path"]
+    check_file(zip_path, published["sha256"])
+    files = inventory(source)
+    assets = {
+        name.removeprefix("static.files/"): digest
+        for name, digest in files.items() if name.startswith("static.files/")
     }
-    stamp = {"recipe": gen, "files": files}
-    (output / ".generation.json").write_text(json.dumps(stamp, indent=2) + "\n", encoding="utf-8")
+    api_files = {name: digest for name, digest in files.items() if not name.startswith("static.files/")}
+    with ZipFile(zip_path) as archive:
+        if set(archive.namelist()) - {".lock"} != api_files.keys():
+            raise ValueError("published rustdoc file list differs from the inventory")
+        for name, digest in api_files.items():
+            content = archive.read(name)
+            if name.endswith(".html"):
+                asset_root = relpath("static.files", start=str(PurePosixPath(name).parent)) + "/"
+                content = content.replace(b"/-/rustdoc.static/", asset_root.encode())
+            target = output / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+            check_file(target, digest)
+    download_files(source["assets_url"], output / "static.files", assets)
 
 
-def hydrate(sources, rust_bin):
-    # Check committed inputs first. Hydration writes only ignored destinations.
+def init_submodules(sources):
+    submodules = [source for source in sources.values() if source["kind"] == "submodule"]
+    missing = []
+    for source in submodules:
+        path = ROOT / source["path"]
+        check_submodule_pin(path, source)
+        if not (path / ".git").is_file():
+            missing.append(path.relative_to(PROJECT))
+    if missing:
+        subprocess.run([
+            "git", "-C", PROJECT, "submodule", "update", "--init", "--recursive", "--checkout",
+            "--jobs", "3", "--", *missing,
+        ], check=True)
+    for source in submodules:
+        path = ROOT / source["path"]
+        if source.get("full_history") and git("rev-parse", "--is-shallow-repository", cwd=path) == "true":
+            subprocess.run([
+                "git", "-C", path, "fetch", "--unshallow", "--tags", source["canonical_url"],
+            ], check=True)
+        check_source(source)
+
+
+def hydrate(sources):
+    # Check committed inputs before writing ignored destinations.
     for source in sources.values():
-        if source["required"] and source["kind"] in {"submodule", "snapshot"}:
+        if source["required"] and source["kind"] == "snapshot":
             check_source(source)
+    init_submodules(sources)
     for key, source in sources.items():
         kind = source["kind"]
         if kind not in HYDRATED_KINDS:
@@ -334,18 +353,16 @@ def hydrate(sources, rust_bin):
             raise ValueError(f"refusing to write outside ignored untracked outputs: {path}")
         if path.exists() or path.is_symlink():
             raise ValueError(f"existing invalid output {path}. Remove that output before retrying.")
-        if kind == "generated" and rust_bin is None:
-            raise ValueError("supply --rust-bin with the pinned Rust toolchain's bin directory")
         print(f"Hydrating: {key}", flush=True)
         with tempfile.TemporaryDirectory(prefix=".hydrate-", dir=ROOT) as temp:
             work = Path(temp)
             output = work / "output"
-            if kind == "generated":
-                generate(source, sources, rust_bin, output)
+            if kind == "rustdoc":
+                unpack_rustdoc(source, sources, output)
             elif kind == "file":
                 download(source["download_url"], output, source["sha256"])
             elif kind == "fileset":
-                download_fileset(source, output)
+                download_files(fileset_base_url(source), output, inventory(source))
             else:
                 if "artifact" in source:
                     artifact = ROOT / sources[source["artifact"]]["path"]
@@ -364,16 +381,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate", help="check local sources without network calls")
-    commands.add_parser("hydrate", help="fetch and generate ignored outputs from pinned inputs").add_argument(
-        "--rust-bin", type=Path, help="directory containing the pinned rustc and rustdoc binaries",
-    )
+    commands.add_parser("hydrate", help="initialize pinned submodules and fetch all reference files")
     args = parser.parse_args()
     try:
         sources = load_manifest()
         if args.command == "validate":
             return validate(sources)
-        return hydrate(sources, args.rust_bin)
-    except (OSError, KeyError, ValueError, subprocess.CalledProcessError, tarfile.TarError) as error:
+        return hydrate(sources)
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError, tarfile.TarError, BadZipFile) as error:
         print(f"Corpus error: {error}", file=sys.stderr)
         return 1
 

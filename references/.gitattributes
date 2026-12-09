@@ -1,5 +1,4 @@
 # Preserve official snapshot bytes when core.autocrlf is in use.
-standards/rfc/*.txt -text
 standards/*.json -text
 standards/errata/*.json -text
 docs/rust/notices/** -text
