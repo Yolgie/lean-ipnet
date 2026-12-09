@@ -111,7 +111,7 @@ This is an independent project, not an official port of or endorsement by `ipnet
 Original project contributions, including implementation, formal specifications, proofs, tests and documentation, are dual-licensed at your option under either:
 
 - [MIT](LICENSE-MIT)
-- [Apache License, Version 2.0](LICENSE-APACHE)
+- [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 SPDX license expression: `MIT OR Apache-2.0`.
 
