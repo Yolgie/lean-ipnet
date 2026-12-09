@@ -60,8 +60,8 @@
       "also": [
         "STD5"
       ],
-      "sections": "3.1, 3.2, Appendix B",
-      "rationale": "Historical 32-bit addresses and octet order. Current evidence has no redistribution notice; local excerpts excluded.",
+      "sections": "2.3, 3.1, 3.2, Appendix B",
+      "rationale": "Original IPv4 wire protocol specification and octet order. The official text is available for direct local reading; redistribution evidence remains inconclusive.",
       "local": false,
       "official_info": "https://www.rfc-editor.org/info/rfc791"
     },

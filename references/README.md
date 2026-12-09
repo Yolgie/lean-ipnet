@@ -2,6 +2,12 @@
 
 `ipnet` **2.12.3** is the behavioral baseline for the IPv4 research phase. The published crate is the primary artifact. Its checked-out Git revision and the standards provide separate evidence for the specification review. All material here is for research and stays outside the project build.
 
+## What checkout and hydration provide
+
+`git submodule update --init --recursive` gives you the complete `ipnet` source, tests and history, plus the Lean language and theorem-proving references. The RFC snapshots and research indexes are committed in the parent repository. Those materials are ready to read after checkout.
+
+Run `corpus.py hydrate` once for the remaining references. It fetches the exact published `ipnet` crate, slices from the official Rust docs and source archives, selected Lean/Lake and Mathlib source, and the published *Functional Programming in Lean* pages. It checks hashes and builds local `ipnet` HTML docs with the pinned Rust compiler and rustdoc. Those outputs are ignored by Git. `corpus.py validate` checks the resulting files and pins offline. Use the same hydrated workspace for the offline handoff.
+
 ## Quick start
 
 From the repository root, initialize the references and hydrate the ignored outputs. The example uses an installed Rust toolchain from `rustup`. In the research Cloud checkout, `--rust-bin` can point directly at `/workspace/.lean-ipnet-toolchains/rustup/toolchains/1.100.1-x86_64-unknown-linux-gnu/bin`.
@@ -18,7 +24,7 @@ For a new clone use `git clone --recurse-submodules https://github.com/Yolgie/le
 
 To update an existing shallow `ipnet` checkout, run `git -C references/upstream/ipnet fetch --unshallow --tags origin` after initializing submodules. Fetching history preserves the checkout at the pinned release commit.
 
-Hydration uses Git 2.x, Python 3.11+, `curl`, and the 64-bit Linux Rust **1.100.1** compiler and rustdoc. `rg` is useful for navigation. Lean is unnecessary for reading or validating the corpus. Budget roughly **100 MiB of network transfer** for submodule and artifact fetches and **300 MiB of free disk** for checkout, Git objects, generated files and temporary extraction. [Validation record](VALIDATION.md)
+Hydration uses Git 2.x, Python 3.11+, `curl`, and the 64-bit Linux Rust **1.100.1** compiler and rustdoc. `rg` is useful for navigation. Lean is unnecessary for reading or validating the corpus. Budget roughly **120 MiB of network transfer** for submodule and artifact fetches and **300 MiB of free disk** for checkout, Git objects, generated files and temporary extraction. [Validation record](VALIDATION.md)
 
 Hydration skips valid existing outputs, checks before writing, and uses temporary files before publishing each ignored output. If an ignored generated or downloaded output is damaged, the script identifies its path. Move that output aside and rerun hydration. Committed snapshots must be repaired from Git or the verified official bytes. The archive checksums, allowlisted members and generation recipe are in [manifest.json](manifest.json).
 
@@ -27,7 +33,7 @@ Hydration skips valid existing outputs, checks before writing, and uses temporar
 1. Read the root [project README](../README.md) for phase and scope. Its versioned docs links predate the research baseline.
 2. Read [SOURCES.md](SOURCES.md) for the crate-to-Git comparison, standards provenance and toolchain decisions.
 3. Use [COVERAGE.md](COVERAGE.md) to find the source, tests, docs and standards for each initially scoped operation.
-4. Review [GAPS.md](GAPS.md), official [errata](standards/errata/README.md) and the [issue index](issues/README.md) before deriving requirements.
+4. Review [GAPS.md](GAPS.md), official [errata](standards/errata/README.md) and the [ipnet issue index](upstream-issues/README.md) before deriving requirements.
 5. Use [Rust references](docs/rust/README.md) for comparison tooling and [Lean references](docs/lean/README.md) for proof engineering. Consult [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing any of the material.
 
 | Material | Local location | Availability |
@@ -36,12 +42,12 @@ Hydration skips valid existing outputs, checks before writing, and uses temporar
 | Published crate and expanded crate source | `upstream/artifacts/` | Hydrated, ignored, byte-checked |
 | Standards, RFC status and separate errata | `standards/` | Committed RFC bytes and factual metadata |
 | Matching `ipnet` API, Rust std/core and tooling | `docs/rust/` | Hydrated HTML and selected source, committed inventory and notices |
-| Lean manual, theorem tutorial, Lean/Lake source and optional Mathlib selections | `docs/lean/` | Two Git submodules plus a hydrated selection with pinned paths and checksums |
-| Relevant upstream reports | `issues/` | Original summaries and factual records |
+| Lean manual, theorem tutorial, *Functional Programming in Lean*, Lean/Lake source and optional Mathlib selections | `docs/lean/` | Two Git submodules and checksum-verified local book pages and source files |
+| Relevant `ipnet` issues and PRs | `upstream-issues/` | Original summaries and factual records |
 
 ## Handoff
 
-Specification and implementation agents should read the corpus first, cite a stable source ID with a local path and a symbol or section, and use pinned tools offline where feasible. Report missing evidence in a targeted research follow-up, including the operation, source ID and exact question. Record proposed changes to a source version or the toolchain for human review. Initial toolchain/dependency installation and reference hydration are separate from routine research. A future agent instruction could point to this paragraph. No root agent policy was added.
+Specification and implementation agents should read the corpus first, cite a stable source ID with a local path and a symbol or section, and use pinned tools offline where feasible. Report missing evidence in a targeted research follow-up, including the operation, source ID and exact question. Record proposed changes to a source version or the toolchain for human review. Provision the checkout and run hydration before handing it to an agent with restricted network access. The hydrated files are needed in that agent’s workspace. Initial toolchain/dependency installation and reference hydration are separate from routine research. A future agent instruction could point to this paragraph. No root agent policy was added.
 
 ```sh
 rg -n 'fn (new|netmask|hostmask|network|trunc|broadcast|contains|subnets|supernet|aggregate)\b' \

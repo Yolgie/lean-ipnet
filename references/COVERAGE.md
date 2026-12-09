@@ -25,4 +25,6 @@ These examples were prepared for corpus review using binary place values and inc
 | `255.255.255.254/31` split to `/32` | Two singleton blocks at the penultimate and maximum addresses. This exercises the exhaustion boundary. |
 | `198.51.100.0/26` together with `198.51.100.128/26` | Two blocks with a hole between them. The common `/24` contains addresses absent from both inputs. |
 
+For the IPv4 wire representation, `rfc-791` §§2.3 and 3.1 describe four-octet addresses and the header fields. Appendix B gives the octet and bit order. The original plain text can be read from `standards/local/rfc791.txt` after the [direct download and checksum check](SOURCES.md#read-rfc-791-locally). RFC 4632 §3.1 and the pinned Rust sources are available for the same representation questions after normal corpus setup.
+
 For Rust conversion and arithmetic evidence, start with `rust-src` files `core/src/net/ip_addr.rs` and `core/src/num/uint_macros.rs`. [Rust index](docs/rust/README.md)

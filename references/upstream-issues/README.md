@@ -1,4 +1,4 @@
-# Curated upstream issue and PR index
+# Upstream `ipnet` issue and PR index
 
 States were checked against GitHub on **2026-12-09**. Issue reports and proposals are non-normative. Verify statements against the pinned source, package and tests. Closed reports may concern behavior in older versions. Closed PRs can be integrated through separate commits. [Official listing](https://api.github.com/repos/krisprice/ipnet/issues?state=all&per_page=100)
 

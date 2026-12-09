@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,10 +101,8 @@ def load_manifest():
         hashes = inventory(source)
         if kind in {"archive", "fileset"} and not hashes:
             raise ValueError(f"missing file inventory for {key}")
-        if kind == "fileset" and not re.fullmatch(
-            r"https://github\.com/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", source["canonical_url"],
-        ):
-            raise ValueError(f"expected a GitHub repository URL for {key}")
+        if kind == "fileset":
+            fileset_base_url(source)
         for name in source.get("required_entries", []):
             relative_path(name)
         sources[key] = source
@@ -242,9 +240,24 @@ def download(url, output, digest):
     check_file(output, digest)
 
 
+def fileset_base_url(source):
+    base = source.get("download_base_url")
+    if base is not None:
+        url = urlsplit(base)
+        if (
+            url.scheme != "https" or not url.hostname or url.username or url.query
+            or url.fragment or not base.endswith("/")
+        ):
+            raise ValueError(f"invalid fileset base URL for {source['id']}")
+        return base
+    match = re.fullmatch(r"https://github\.com/([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)", source["canonical_url"])
+    if match is None:
+        raise ValueError(f"expected a GitHub repository URL for {source['id']}")
+    return f"https://raw.githubusercontent.com/{match[1]}/{source['commit']}/"
+
+
 def download_fileset(source, output):
-    repo = source["canonical_url"].removeprefix("https://github.com/")
-    base = f"https://raw.githubusercontent.com/{repo}/{source['commit']}/"
+    base = fileset_base_url(source)
     with ThreadPoolExecutor(max_workers=8) as pool:
         downloads = []
         for name, digest in inventory(source).items():

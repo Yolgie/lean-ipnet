@@ -1,6 +1,6 @@
 # Lean and proof-engineering references
 
-Corpus toolchain Lean **4.36.0**, `x86_64-unknown-linux-gnu`, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Initialize the two submodules and hydrate the selected Lean and Mathlib files before following the local links. Use the resulting files as searchable reference text. The examples below are upstream research artifacts. The project toolchain and proof policy are open for review.
+Corpus toolchain Lean **4.36.0**, `x86_64-unknown-linux-gnu`, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Initialize the two submodules and hydrate the book pages and selected Lean and Mathlib files before following the local links. Use the resulting files as searchable reference text. The examples below are upstream research artifacts. The project toolchain and proof policy are open for review.
 
 | Topic | Local entry point |
 | --- | --- |
@@ -14,7 +14,16 @@ Corpus toolchain Lean **4.36.0**, `x86_64-unknown-linux-gnu`, release commit `61
 
 The manual tag `v4.36.0` pins the same stable toolchain. *Theorem Proving in Lean 4* uses publication tag `release-2026-11-2`. Its book build is pinned to 4.36.0-rc2 and its examples to 4.33.0. Use the stable manual and the exact installed toolchain source to verify an API or tactic that differs. Building the Verso books would require additional dependencies and is unnecessary for offline reading. [Manual pin](reference-manual/lean-toolchain) · [TPiL book pin](theorem-proving/book/lean-toolchain) · [TPiL examples pin](theorem-proving/examples/lean-toolchain)
 
-*Functional Programming in Lean* has relevant sections on dependent types and the relationship between programs and proofs. The pinned upstream book uses 4.36.0-rc2, and its example tree 4.33.0. The licensed prose may be read upstream. The local manual's [definitions](reference-manual/Manual/Defs.lean), [recursive definitions](reference-manual/Manual/RecursiveDefs.lean), and TPiL's [inductive types](theorem-proving/book/TPiL/InductiveTypes.lean) are overlapping local readings. See the [rights review](../../THIRD_PARTY_NOTICES.md) for why the mixed repository is excluded. [Pinned tutorial](https://github.com/leanprover/fp-lean/tree/5c905a946bcaefd4b3d33248501e39f03e6edf3e)
+## Functional Programming in Lean
+
+The hydrated [table of contents](fp-lean/index.html) and 70 additional HTML pages contain the full published book, including its examples. The build toolchain is Lean 4.36.0-rc2 and the tested examples use Lean 4.33.0. The publisher’s deployment points to the exact `release-2026-11-3` commit. The book text and its examples can be read offline without running Verso or installing a dependency. See the [rights review](../../THIRD_PARTY_NOTICES.md) for the limits of the book’s license. [Deployment metadata](https://api.github.com/repos/leanprover/fp-lean/deployments/7994544220/statuses)
+
+- [Programming with Dependent Types](fp-lean/Programming-with-Dependent-Types/index.html)
+- [Interlude on Propositions, Proofs, and Indexing](fp-lean/Interlude___-Propositions___-Proofs___-and-Indexing/index.html)
+- [Interlude on Tactics, Induction, and Proofs](fp-lean/Interlude___-Tactics___-Induction___-and-Proofs/index.html)
+- [Programming, Proving, and Performance](fp-lean/Programming___-Proving___-and-Performance/index.html)
+
+Use `rg -l` to find HTML pages by term. If Pandoc is installed, it can read the original markup as plain text with `pandoc -f html -t plain PATH`. The corpus stores the pages as published. Styling, application scripts and other site assets are outside this reading copy.
 
 ```sh
 rg -n 'theorem .*toNat|theorem .*toBitVec|shiftLeft|shiftRight' \

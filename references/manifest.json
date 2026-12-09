@@ -208,10 +208,12 @@
       "path": null,
       "retrieved": "2026-12-09",
       "license": "Legacy, pre-IETF DARPA/ISI document; reviewed text has no reproduction notice. IETF Trust FAQ cautions about pre-1986 documents. Use the RFC Editor copy for individual reading.",
-      "reproduction": "Official RFC Editor download for individual reference; see standards metadata.",
-      "scope": "Historical 32-bit addresses and octet order. Current evidence has no redistribution notice; local excerpts excluded.",
+      "reproduction": "Optional direct RFC Editor retrieval for local reading. See SOURCES.md for the checksum and command. The ignored local copy is separate from corpus hydration.",
+      "scope": "Original IPv4 header address representation and octet order. The corpus carries metadata and an original summary because redistribution permission remains unresolved.",
       "required": false,
-      "offline_after_hydration": false
+      "offline_after_hydration": false,
+      "sha256": "6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
+      "personal_retrieval_path": "standards/local/rfc791.txt"
     },
     {
       "id": "rfc-1812",
@@ -360,7 +362,7 @@
       "scope": "Publication/current status, relationships, and selected sections for included and investigated RFCs.",
       "required": true,
       "offline_after_hydration": true,
-      "sha256": "efb13387d1983c66777415455ff5e87c9a03bef6944c2bfe9c91b1cd1adea310"
+      "sha256": "4f0985f493ebc5a8239b0d8dc02641b4e6030398f3201659fbc6caa945936f99"
     },
     {
       "id": "rfc-editor-errata",
@@ -515,17 +517,42 @@
     {
       "id": "lean-fp-lean",
       "category": "informative",
-      "kind": "external",
-      "canonical_url": "https://github.com/leanprover/fp-lean",
+      "kind": "fileset",
+      "canonical_url": "https://lean-lang.org/functional_programming_in_lean/",
       "version": "release-2026-11-3; book v4.36.0-rc2, examples 4.33.0",
-      "path": null,
+      "path": "docs/lean/fp-lean",
       "retrieved": "2026-12-09",
-      "license": "README identifies CC BY 4.0 for book, with Microsoft and Lean FRO attribution; LICENSE-ASSETS and font notices apply separately. No separate unambiguous software license for the example tree was located at this pin.",
-      "reproduction": "Direct official reading; see docs/lean/README.md for selected topics and local equivalents.",
-      "scope": "Optional functional programming tutorial. Whole mixed-rights repository omitted; manual, TPiL and Lake already cover relevant topics.",
-      "required": false,
-      "offline_after_hydration": false,
-      "commit": "5c905a946bcaefd4b3d33248501e39f03e6edf3e"
+      "license": "CC BY 4.0 for the rendered book, including examples as published. Preserve the book’s license page and original attributions. Repository build and support code are outside this source.",
+      "reproduction": "Fetch the 71 HTML pages listed in the inventory from the official Netlify deployment recorded for the full commit. Verify every page against SHA-256. Read files as text or extract their text with Pandoc.",
+      "scope": "Complete rendered Functional Programming in Lean reading pages, including dependent types, tactics, and programming with proofs. Site assets and separate repository tooling are outside the reading copy.",
+      "required": true,
+      "offline_after_hydration": true,
+      "commit": "5c905a946bcaefd4b3d33248501e39f03e6edf3e",
+      "inventory": "docs/lean/fp-lean-files.json",
+      "download_base_url": "https://5c905a946bcaefd4b3d33248501e39f0--lean-lang-fpil.netlify.app/",
+      "deployment_metadata_url": "https://api.github.com/repos/leanprover/fp-lean/deployments/7994544220/statuses",
+      "required_entries": [
+        "index.html",
+        "Introduction/index.html",
+        "Programming-with-Dependent-Types/index.html",
+        "Programming___-Proving___-and-Performance/index.html"
+      ]
+    },
+    {
+      "id": "lean-fp-lean-license",
+      "category": "informative",
+      "kind": "snapshot",
+      "canonical_url": "https://raw.githubusercontent.com/leanprover/fp-lean/5c905a946bcaefd4b3d33248501e39f03e6edf3e/LICENSE-ASSETS",
+      "version": "release-2026-11-3",
+      "path": "docs/lean/fp-lean-LICENSE-ASSETS.txt",
+      "retrieved": "2026-12-09",
+      "license": "Upstream Creative Commons Attribution 4.0 license text. The book’s original attribution is in Introduction/index.html.",
+      "reproduction": "Fetch unchanged LICENSE-ASSETS from the exact upstream commit and compare SHA-256.",
+      "scope": "Local copy of the legal terms for the rendered book.",
+      "required": true,
+      "offline_after_hydration": true,
+      "commit": "5c905a946bcaefd4b3d33248501e39f03e6edf3e",
+      "sha256": "c98420a23a5d070c5e2cfd582967e3cc71bed4af020de595c64eab2ceec2682c"
     },
     {
       "id": "ipnet-issue-index",
@@ -533,14 +560,14 @@
       "kind": "snapshot",
       "canonical_url": "https://api.github.com/repos/krisprice/ipnet/issues?state=all&per_page=100",
       "version": "2026-12-09",
-      "path": "issues/README.md",
+      "path": "upstream-issues/README.md",
       "retrieved": "2026-12-09",
       "license": "Original observations and factual state records. Upstream discussion text excluded.",
       "reproduction": "Review official GitHub issue and PR records and cross-check against the pinned source and release notes.",
       "scope": "Non-normative history and IPv4 behavior/regression leads.",
       "required": true,
       "offline_after_hydration": true,
-      "sha256": "cd7dce1d4db345372912fa529f153bd3f4264e72036173386851fb2aad2438c8"
+      "sha256": "2655151f0ca4551149638046ad189653339f6fe587f3907d653a2f732687c3cd"
     }
   ]
 }

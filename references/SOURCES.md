@@ -15,13 +15,13 @@ The published artifact is the behavioral baseline. The repository gitlink points
 
 ## Standards
 
-`rfc-editor-index` records official status at publication, current status, relationships and reading sections. `rfc-editor-errata` records the separately checked statuses. RFC text snapshots are complete and byte-preserving. For `RFC 791`, §3.1 describes IPv4 header address fields of 32 bits each, §3.2 describes the historical address classes, and Appendix B defines the order used to transmit octets and significant bits. RFC 4632 §3.1 and the pinned Rust address reference supply local evidence for the 32-bit and octet model. [RFC metadata and inclusion decisions](standards/metadata.json) · [RFC 791 official copy](https://www.rfc-editor.org/rfc/rfc791.txt)
+`rfc-editor-index` records official status at publication, current status, relationships and reading sections. `rfc-editor-errata` records the separately checked statuses. RFC text snapshots are complete and byte-preserving. RFC 791 is the original IPv4 protocol specification. §2.3 establishes four-octet addresses, §3.1 gives the 32-bit source and destination header fields, §3.2 describes historical address classes, and Appendix B specifies the order of transmission for octets and bits. The CIDR prefix model comes from the later RFC 4632 §3.1. The local Rust address docs and source show how the behavioral baseline converts between four octets and the corresponding number. [RFC metadata and inclusion decisions](standards/metadata.json) · [RFC 791 official copy](https://www.rfc-editor.org/rfc/rfc791.txt)
 
 | RFC | Date and current status | Relevant reading |
 | --- | --- | --- |
 | [4632](standards/rfc/rfc4632.txt) | August 2006, BCP 122 | §3.1 for prefixes, §4.1 for aligned aggregation, §§5.1 and 5.4 for route advertisements covering unreachable space. Obsoletes RFC 1519. |
 | [3021](standards/rfc/rfc3021.txt) | December 2000, Proposed Standard | §§2–3 for /31 point-to-point endpoints and packet broadcast handling. |
-| 791 | September 1981, Internet Standard, STD 5 | §§3.1–3.2 and Appendix B. Legacy redistribution uncertainty. Updates RFC 1349 and RFC 2474 concern service fields, and RFC 6864 concerns the ID field. |
+| 791 | September 1981, Internet Standard, STD 5 | §§2.3, 3.1–3.2 and Appendix B. See the direct download below for local reading. Updates RFC 1349 and RFC 2474 concern service fields, and RFC 6864 concerns the ID field. |
 | [1812](standards/rfc/rfc1812.txt) | June 1995, Proposed Standard | §§2.2.5.2, 4.2.2.11, 4.2.3.4, 5.2.4.3 and 5.3.5. Updated by RFC 2644 and RFC 6633. |
 | [950](standards/rfc/rfc950.txt) | August 1985, Internet Standard, STD 5 | §2.1 and Appendix for classful history and the discussion of noncontiguous subnet bits. RFC 6918 updates its ICMP mask discovery context. |
 | [1878](standards/rfc/rfc1878.txt) | December 1995, Historic | Published as Informational. The tabulations are cross-checks, with corrections and edge-case caveats in the errata index. |
@@ -34,6 +34,20 @@ The published artifact is the behavioral baseline. The repository gitlink points
 
 The RFC Editor still lists RFC 950 as an Internet Standard. Its classful subnet model is historical context for this project. RFC 1878's Historic status is explicit in the RFC Editor's index. RFC 4632's routing model permits advertising aggregate routes that cover unreachable addresses, with discard behavior in §5.1. Exact address-set aggregation in `ipnet` is a distinct operation.
 
+### Read RFC 791 locally
+
+The full text is available directly from the RFC Editor. The 1981 edition lacks an express redistribution notice and identifies the university institute that prepared it for DARPA. The IETF Trust qualifies its general reproduction guidance for pre-1986 RFCs. For local reading, download the official text into the ignored directory and verify the bytes below. This optional copy can be prepared before disconnecting. [Rights review](THIRD_PARTY_NOTICES.md) · [RFC Editor](https://www.rfc-editor.org/rfc/rfc791.txt)
+
+```sh
+mkdir -p references/standards/local
+curl -fLsS https://www.rfc-editor.org/rfc/rfc791.txt \
+  -o references/standards/local/rfc791.txt.download
+printf '%s  %s\n' \
+  6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265 \
+  references/standards/local/rfc791.txt.download | sha256sum -c - && \
+  mv references/standards/local/rfc791.txt.download references/standards/local/rfc791.txt
+```
+
 ## Toolchain research pins
 
 The tracked project contains no Lean or Rust toolchain configuration. Both recommended review candidates were already installed in the selected workspace. Their use here sets the corpus versions. The project toolchain choices are open for review.
@@ -43,4 +57,4 @@ The tracked project contains no Lean or Rust toolchain configuration. Both recom
 | Rust, rustdoc | Stable `1.100.1` (`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), distribution 2026-11-27, `x86_64-unknown-linux-gnu` | Official `rust-docs` and `rust-src` component hashes and per-file inventories. [Rust index](docs/rust/README.md) |
 | Lean and Lake | Lean stable `4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) and the Lake bundled in this release | Exact language reference and selected toolchain source; tutorial toolchain deltas are recorded. [Lean index](docs/lean/README.md) |
 
-The upstream `ipnet` submodule retains full Git history for research. The pinned manual and tutorial use shallow submodules. Hydration downloads the selected Lean/Lake and Mathlib source files by commit and checksum. The parent repository tracks their inventories. No documentation site, Lean build or production dependency is needed to read the materials.
+The upstream `ipnet` submodule retains full Git history for research. The pinned manual and tutorial use shallow submodules. Hydration downloads the selected Lean/Lake and Mathlib source files by commit and checksum. The parent repository tracks their inventories. *Functional Programming in Lean* hydrates from the author’s official Netlify deployment for `release-2026-11-3`, verified against the deployment metadata for commit `5c905a946bcaefd4b3d33248501e39f03e6edf3e` and by SHA-256 for each downloaded page. The offline reading copy includes the examples as published and the book’s license page. [Deployment metadata](https://api.github.com/repos/leanprover/fp-lean/deployments/7994544220/statuses)
