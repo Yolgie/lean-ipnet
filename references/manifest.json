@@ -368,6 +368,21 @@
       "sha256": "e6d1361b8f3a1dff598b99666bec4cb38440cef9a9e8be3c82cd04b34dc441c8"
     },
     {
+      "id": "rfc-editor-errata-text",
+      "category": "standard",
+      "kind": "errata",
+      "canonical_url": "https://www.rfc-editor.org/api/v1/errata.json",
+      "version": "registry selection 2026-12-09",
+      "path": "standards/errata/text",
+      "retrieved": "2026-12-09",
+      "license": "Official RFC Editor erratum original text, proposed correction and notes are retrieved directly for local reference. Git carries their hashes and factual status records.",
+      "reproduction": "Download the RFC Editor feed, select the IDs in the dated status index, render one UTF-8 text file per checked RFC, and verify each file against the pinned inventory. Unrelated registry entries are ignored.",
+      "scope": "Offline reading copy of the exact correction wording and notes for all errata in the status index.",
+      "required": true,
+      "offline_after_hydration": true,
+      "inventory": "standards/errata/text-files.json"
+    },
+    {
       "id": "rust-src",
       "category": "tooling",
       "kind": "archive",

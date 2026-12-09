@@ -10,9 +10,9 @@ After checking out the corpus revision in a new sandbox, run this from the repos
 python3 references/scripts/corpus.py hydrate
 ```
 
-This single command initializes the pinned Git submodules, downloads and checks the listed references, and validates the resulting corpus. It uses Git 2.x, Python 3.11+ and `curl`. The Rust and Lean compilers are needed only for later development or comparison work. The setup downloads about **120 MiB** and needs about **300 MiB** of free disk for the checkouts, reference files and temporary extraction. [Validation record](VALIDATION.md)
+This single command initializes the pinned Git submodules, downloads and checks the listed references, and validates the resulting corpus. It uses Git 2.x, Python 3.11+ and `curl`. The Rust and Lean compilers are needed only for later development or comparison work. The setup downloads about **135 MiB** and needs about **300 MiB** of free disk for the checkouts, reference files and temporary extraction. [Validation record](VALIDATION.md)
 
-The download list is [manifest.json](manifest.json). It includes names, official URLs and SHA-256 checksums for all 12 RFCs, including RFC 791. Setup also retrieves the published `ipnet` crate and API, selected Rust and Lean sources and docs, and *Functional Programming in Lean*. It uses the official sources, verifies their pins and keeps downloaded files outside Git. Project-authored summaries, provenance, checksum inventories and errata records are committed. The Rust component notices are extracted from the same verified archives as the documentation and source.
+The download list is [manifest.json](manifest.json). It includes names, official URLs and SHA-256 checksums for all 12 RFCs, including RFC 791. Setup also retrieves the published `ipnet` crate and API, selected Rust and Lean sources and docs, and *Functional Programming in Lean*. It uses the official sources, verifies their pins and keeps downloaded files outside Git. Project-authored summaries, provenance, checksum inventories and errata statuses are committed. Hydration retrieves the exact errata wording and notes for offline reading. The Rust component notices are extracted from the same verified archives as the documentation and source.
 
 SHA-256 checks use exact bytes so the corpus can verify official downloads and archive contents. Git preserves those bytes for checksummed research records, and the crate comparison reads the pinned Git blobs directly. This lets checkouts use their normal line endings without changing the comparison.
 
@@ -40,7 +40,7 @@ python3 references/scripts/corpus.py validate
 | --- | --- | --- |
 | Pinned upstream repo | `upstream/ipnet/` | Git submodule, full history, exact release commit |
 | Published crate and expanded crate source | `upstream/artifacts/` | Hydrated, ignored, byte-checked |
-| Standards, RFC status and separate errata | `standards/` | Hydrated RFC text, committed metadata and separate errata |
+| Standards, RFC status and separate errata | `standards/` | Hydrated RFC and errata text, committed status index |
 | Matching `ipnet` API, Rust std/core and tooling | `docs/rust/` | Hydrated HTML and selected source, committed inventory and notices |
 | Lean manual, theorem tutorial, *Functional Programming in Lean*, Lean/Lake source and optional Mathlib selections | `docs/lean/` | Two Git submodules and checksum-verified local book pages and source files |
 | Relevant `ipnet` issues and PRs | `upstream-issues/` | Original summaries and factual records |

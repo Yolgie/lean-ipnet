@@ -19,7 +19,7 @@ from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-HYDRATED_KINDS = {"archive", "file", "fileset", "rustdoc"}
+HYDRATED_KINDS = {"archive", "errata", "file", "fileset", "rustdoc"}
 KINDS = HYDRATED_KINDS | {"submodule", "snapshot"}
 CATEGORIES = {"standard", "upstream behavior", "tooling", "informative"}
 SOURCE_ERRORS = (OSError, KeyError, ValueError, subprocess.CalledProcessError)
@@ -99,7 +99,7 @@ def load_manifest():
         if kind in {"archive", "snapshot"} and "sha256" not in source and "inventory" not in source:
             raise ValueError(f"missing snapshot checksums for {key}")
         hashes = inventory(source)
-        if kind in {"archive", "fileset", "rustdoc"} and not hashes:
+        if kind in {"archive", "errata", "fileset", "rustdoc"} and not hashes:
             raise ValueError(f"missing file inventory for {key}")
         for name in source.get("archive_root_files", []):
             if kind != "archive" or name not in hashes or len(relative_path(name).parts) != 1:
@@ -301,6 +301,32 @@ def extract(source, artifact, output):
         raise ValueError(f"archive missing pinned members: {', '.join(sorted(pending))}")
 
 
+def write_errata(status, feed, output):
+    wanted = {str(entry["id"]) for entry in status["entries"]}
+    upstream = {record["errata_id"]: record for record in feed if record["errata_id"] in wanted}
+    sections = {f"RFC{number}": [] for number in status["checked_rfcs"]}
+    for entry in status["entries"]:
+        record = upstream.get(str(entry["id"]))
+        if record is None or record["doc-id"] != entry["rfc"]:
+            raise ValueError(f"missing or mismatched RFC Editor erratum {entry['id']}")
+        report = [
+            f"Erratum {entry['id']} | {entry['status']} | {entry['type']}",
+            f"Section: {entry['section'] or '(unspecified)'}",
+            "",
+        ]
+        for heading, key in (
+            ("Original text", "orig_text"), ("Corrected text", "correct_text"), ("Notes", "notes"),
+        ):
+            text = record[key].replace("\r\n", "\n").replace("\r", "\n")
+            report.extend((heading, text or "(none supplied)", ""))
+        sections[entry["rfc"]].append("\n".join(report))
+    output.mkdir()
+    for rfc, reports in sections.items():
+        heading = f"{rfc} errata | registry snapshot {status['retrieved']}\n\n"
+        body = "\n".join(reports) if reports else "No errata listed in this snapshot.\n"
+        (output / (rfc.lower() + ".txt")).write_bytes((heading + body).encode("utf-8"))
+
+
 def unpack_rustdoc(source, sources, output):
     published = sources[source["artifact"]]
     zip_path = ROOT / published["path"]
@@ -373,6 +399,14 @@ def hydrate_source(source, sources):
         output = work / "output"
         if kind == "rustdoc":
             unpack_rustdoc(source, sources, output)
+        elif kind == "errata":
+            feed = work / "errata.json"
+            # The live feed changes. The selected reading copies are pinned below.
+            download(url, feed, None)
+            status = read_json(ROOT / sources["rfc-editor-errata"]["path"])
+            write_errata(status, read_json(feed), output)
+            for name, digest in inventory(source).items():
+                check_file(output / name, digest)
         elif kind == "file":
             download(url, output, source["sha256"])
         elif kind == "fileset":
