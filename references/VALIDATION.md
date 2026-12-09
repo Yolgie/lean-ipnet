@@ -29,6 +29,8 @@ python3 "$socket_filter" python3 references/scripts/corpus.py hydrate
 
 Local checks read RFC 791’s 32-bit address fields, the Lean and Rust reference sources, and the published `Ipv4Net` API. All 14 in-scope API anchors were present. The shared asset paths resolved locally across all 45 HTML pages of the `ipnet` export. Pandoc read the `Ipv4Net` documentation and the FP in Lean book with sockets disabled. Appending bytes to the required RFC 791 failed validation with a checksum mismatch. Removing the optional RFC 4007 reported it missing and returned success for the required sources. Restoring both returned the full count. Earlier isolated checks also verified failure on a missing required file or a corrupted crate.
 
+An isolated Linux checkout with `core.autocrlf=true` produced CRLF in the project README and selected `ipnet` sources. Git preserved the checksummed research records. Offline `validate` and `hydrate` both passed with 28 entries because the crate comparison uses the committed file contents from Git. Converting the downloaded RFC 791 to CRLF produced a checksum failure, and restoring the original bytes passed validation again.
+
 ## Upstream compiler and test checks
 
 The commands below ran in the verified `ipnet-2.12.3` source extracted from the published crate. Use `rust_bin` for the pinned Rust binary directory and `check_dir` for an existing scratch directory outside the source.

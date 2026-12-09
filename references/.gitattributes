@@ -1,3 +1,5 @@
-# Preserve official snapshot bytes when core.autocrlf is in use.
+# Preserve the bytes of checksummed research records across Git checkouts.
 standards/*.json -text
 standards/errata/*.json -text
+upstream/release-evidence.json -text
+upstream-issues/README.md -text

@@ -14,6 +14,8 @@ This single command initializes the pinned Git submodules, downloads and checks 
 
 The download list is [manifest.json](manifest.json). It includes names, official URLs and SHA-256 checksums for all 12 RFCs, including RFC 791. Setup also retrieves the published `ipnet` crate and API, selected Rust and Lean sources and docs, and *Functional Programming in Lean*. It uses the official sources, verifies their pins and keeps downloaded files outside Git. Project-authored summaries, provenance, checksum inventories and errata records are committed. The Rust component notices are extracted from the same verified archives as the documentation and source.
 
+SHA-256 checks use exact bytes so the corpus can verify official downloads and archive contents. Git preserves those bytes for checksummed research records, and the crate comparison reads the pinned Git blobs directly. This lets checkouts use their normal line endings without changing the comparison.
+
 A recursive clone (`git clone --recurse-submodules`) can fetch the submodules early. Hydration runs `git submodule update --init --recursive` as needed, checks the exact gitlinks, and fetches full `ipnet` history. It reuses valid existing files. If it finds a damaged download, it identifies the path so you can move it aside and rerun the same command.
 
 Hydration attempts optional material after the required sources and reports any optional download failures. An unavailable optional tutorial does not block the IPv4 corpus. To skip optional downloads, including *Functional Programming in Lean*, the selected Mathlib files and deferred RFCs, run `python3 references/scripts/corpus.py hydrate --required-only`.

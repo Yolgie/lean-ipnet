@@ -182,6 +182,11 @@ def check_source(source):
                 raise ValueError(f"published API missing Ipv4Net::{method}")
 
 
+def git_blob_sha256(repo, name):
+    blob = subprocess.check_output(["git", "-C", repo, "cat-file", "blob", f"HEAD:{name}"])
+    return hashlib.sha256(blob).hexdigest()
+
+
 def compare_ipnet(sources):
     """Check Cargo's packager differences against the actual pinned Git tree."""
     source = sources["ipnet-packaged-source"]
@@ -200,13 +205,18 @@ def compare_ipnet(sources):
     if meta["docs_rs"]["download_sha256"] != sources["ipnet-docs-rs-export"]["sha256"]:
         raise ValueError("docs.rs release evidence and export pin disagree")
     packed_paths = set(inventory(source))
-    git_paths = set(git("ls-files", cwd=repo).splitlines())
+    git_paths = set(git("ls-tree", "-r", "--name-only", "HEAD", cwd=repo).splitlines())
     comparison = meta["package_comparison"]
     if sorted(packed_paths - git_paths) != comparison["package_only"] or sorted(git_paths - packed_paths) != comparison["repository_only"]:
         raise ValueError("packaged and repository file lists disagree with the release record")
-    changes = [name for name in sorted(packed_paths & git_paths) if sha256(packaged / name) != sha256(repo / name)]
-    if changes != comparison["different_at_same_path"] or sha256(packaged / "Cargo.toml.orig") != sha256(repo / "Cargo.toml"):
+    changes = [
+        name for name in sorted(packed_paths & git_paths)
+        if sha256(packaged / name) != git_blob_sha256(repo, name)
+    ]
+    if changes != comparison["different_at_same_path"]:
         raise ValueError("unexpected packaged file differences")
+    if sha256(packaged / "Cargo.toml.orig") != git_blob_sha256(repo, "Cargo.toml"):
+        raise ValueError("packaged original manifest differs from Git")
 
 
 def validate(sources):
